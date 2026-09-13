@@ -8,10 +8,9 @@ import RHISN3 from './assets/img/portfolio/RHISNproject/3.png';
 import RHISN4 from './assets/img/portfolio/RHISNproject/4.png';
 import RHISN5 from './assets/img/portfolio/RHISNproject/5.png';
 import website from './assets/img/portfolio/website-portfolio.png';
-import streamlit1 from './assets/img/portfolio/Streamlit/1.jpeg';
-import streamlit2 from './assets/img/portfolio/Streamlit/2.jpeg';
-import streamlit3 from './assets/img/portfolio/Streamlit/3.png';
-import streamlit4 from './assets/img/portfolio/Streamlit/4.png';
+import streamlitMockup from './assets/img/portfolio/Streamlit/streamlit-mockup.png';
+import flaskMockup from './assets/img/portfolio/beu-ops-dashboard/flask-mockup.png';
+import beuWebsiteCard from './assets/img/portfolio/beu-website/beu-website-card.png';
 import yebenfund from './assets/img/portfolio/yebenfund.png';
 import gametracker1 from './assets/img/portfolio/game-tracker/1.png';
 import gametracker2 from './assets/img/portfolio/game-tracker/2.png';
@@ -41,30 +40,127 @@ function PortfolioDetails() {
       images: [RHISN1, RHISN2, RHISN3, RHISN4, RHISN5],
     },
     2: {
-      title: 'beU Delivery Operations Analytics',
+      title: 'beU Delivery Streamlit Dashboard',
       category: 'Python · SQL · Streamlit',
       role: 'Data Analyst — beU Delivery',
       timeframe: '2025 – 2026',
-      tools: ['Python', 'Pandas', 'SQL', 'Streamlit'],
+      tools: ['Python', 'Streamlit', 'SQL (read replica)'],
       overview:
-        'An internal analytics tool that lets non-technical operations staff explore large transactional delivery datasets without writing a single line of SQL — part of the analytics foundation now used by 32+ people daily at beU Delivery.',
+        'A broad, self-serve Streamlit reporting tool — 60+ parameterized report views spanning order cancellations, driver availability and ratings, delivery-timing SLAs, CRM/call-center activity, and payments across multiple channels (Telebirr, cards, mobile money, POS) — part of the analytics foundation now used by 32+ people daily at beU Delivery.',
       challenge:
-        'Operations staff needed to interrogate huge order, area-manager, and delivery-timestamp datasets, but loading everything was slow and most staff could not write queries. The tool had to stay fast and responsive while returning only the data each question actually needed.',
+        'Every department kept asking one-off questions against the same production data — a specific order’s timeline, a driver’s availability gap, a campaign’s signups, a payment channel’s cancellation rate — and each one used to mean a new manual SQL query.',
       solution:
-        'I built a responsive Streamlit app backed by Python, Pandas, and SQL. The Area Manager view dynamically filters order acceptance and assignment rates by manager and date; the Delivery Data view takes one or more Order IDs and fires targeted SQL that returns only the matching timestamp details — keeping the app fast by never over-fetching.',
+        'I built a shared Python query layer (one function per report) and a single Streamlit front end where a user picks a report from a dropdown, sets filters (date range, IDs, campaign code), and gets back a table plus a CSV download — no SQL required, and only the data each question actually needs is fetched.',
       impact: [
-        'Gave non-technical staff self-serve access to operational KPIs.',
+        'Gave non-technical staff self-serve access to operational KPIs across departments.',
         'Part of the pipeline suite that saves 5+ hours per department each week.',
-        'Adopted across the org as one of 9+ analytics solutions I shipped.',
+        'One of 9+ analytics solutions I shipped and still the most-used day-to-day.',
       ],
-      images: [streamlit1, streamlit2, streamlit3, streamlit4],
+      images: [streamlitMockup],
+      imagesNote: 'Illustrative mockup with placeholder data — not a real production screenshot.',
+    },
+    6: {
+      title: 'beU Ops Dashboard (Flask)',
+      category: 'Python · Flask · SQL · ECharts',
+      role: 'Data Analyst → Product Manager — beU Delivery',
+      timeframe: '2026',
+      tools: ['Flask 3', 'SQLAlchemy / PyMySQL', 'Jinja', 'ECharts', 'cPanel / Passenger WSGI'],
+      overview:
+        'A second-generation internal admin/reporting tool: daily KPIs, a 2-year trend view, and live-recomputed department-level insights (Business Developer, Logistics, Marketing, Call Center/CRM, Cash Allocators, Finance, Quality & Risk), plus a large on-demand reports catalog — all running against a read-only replica of the production database.',
+      challenge:
+        'The Streamlit tool worked, but as more departments came on board it needed a faster, cache-first architecture that could serve everyone from one place on ordinary shared hosting, without hammering the production database on every page load.',
+      solution:
+        'I built a Flask app with hand-written SQL per department (no ORM models), server-rendered Jinja templates, and ECharts for charts. Almost every page reads from a JSON cache written by a nightly refresh job rather than querying live; a small, deliberate set of pages query live where freshness matters more than speed. Deployed on shared cPanel hosting via Passenger WSGI, with cron-driven refresh and an automatic retry job if the nightly run fails.',
+      impact: [
+        'Consolidated department-level reporting into a single faster internal tool.',
+        'Cache-first design keeps every page fast without adding load to production.',
+        'Documented architecture (README, codebase walkthrough, refresh-architecture notes) for easy handoff.',
+      ],
+      images: [flaskMockup],
+      imagesNote: 'Illustrative mockup with placeholder data — not a real production screenshot.',
+    },
+    7: {
+      title: 'beU Delivery — Marketing Website',
+      category: 'Next.js · TypeScript · Tailwind',
+      role: 'Full-Stack Developer (Solo)',
+      timeframe: '2026',
+      tools: ['Next.js (App Router, static export)', 'TypeScript', 'Tailwind CSS v4', 'npm workspaces'],
+      url: 'https://beudelivery.com',
+      overview:
+        'The live public marketing site for beU delivery — food, grocery, parcel, and pharmacy delivery in Addis Ababa — built as a fast static site and structured as the foundation for a future dynamic ordering platform.',
+      challenge:
+        'The company needed a fast, SEO/AEO-ready public site that could run on ordinary shared hosting with no Node runtime, plus working Partner and Contact forms without standing up a backend.',
+      solution:
+        'I built a statically-exported Next.js site in an npm-workspaces monorepo (a shared TypeScript domain-types package, a reserved slot for a future ordering API), with schema.org structured data, sitemap/robots, and Open Graph metadata for SEO, plus an asset-optimization script for images. Forms deliver by email and by a lightweight PHP-to-Telegram forwarder, split into a sender file and a secrets file so the host’s malware scanner doesn’t flag the token.',
+      impact: [
+        'Gave the company a fast, cheaply-hosted public presence with no server to maintain.',
+        'SEO/structured-data setup makes the site directly readable by search engines and AI crawlers.',
+        'Laid the groundwork (shared types, reserved API app) for a future dynamic ordering backend.',
+      ],
+      images: [beuWebsiteCard],
+      imagesNote: 'Stylized brand card built from the site’s real logo, copy, and colors (not a raw page screenshot).',
+    },
+    8: {
+      title: 'Bank SMS Parser',
+      category: 'Python',
+      role: 'Personal project',
+      timeframe: '2026',
+      tools: ['Python', 'per-bank parser modules'],
+      overview:
+        'A Python pipeline that turns exported bank and mobile-money SMS into clean per-bank spreadsheets plus one merged ledger — and automatically flags transactions whose SMS never arrived.',
+      challenge:
+        'Personal bank and mobile-money SMS comes from many senders (Telebirr, CBE, BOA, Awash, Enat, StarPay, COOPay, and others), each wording amounts, balances, and receipt links differently — and some transactions never generate an SMS at all, silently breaking a running balance.',
+      solution:
+        'I designed one shared schema (Date, Bank, Type, Sender, Receiver, Reason, Account, Transaction_No, Link, Amount, Balance) with a parser/config per bank, a local receipts cache so reasons already fetched are reused instead of re-downloaded, and a balance-reconstruction pass: when a jump in the running balance has no matching SMS, it’s inserted as a flagged placeholder row instead of silently disappearing.',
+      impact: [
+        'Automated what used to be manual reconciliation of personal SMS records into one merge-ready ledger.',
+        'Month-filterable exports (CSV/XLSX) per bank plus a combined sheet.',
+        'Missing-transaction detection catches gaps that would otherwise go unnoticed.',
+      ],
+      images: [],
+    },
+    9: {
+      title: 'WhatsApp Campaign Sender',
+      category: 'Python',
+      role: 'Personal project',
+      timeframe: '2026',
+      tools: ['Python', 'pywhatkit', 'Pillow', 'fpdf2'],
+      overview:
+        'A reusable Python tool that sends personalized WhatsApp messages — with optional mail-merge images — to a CSV list of recipients from your own WhatsApp account.',
+      challenge:
+        'Sending an invite or announcement to a list of contacts one by one is slow and error-prone — the wrong name in a template, or a forgotten recipient.',
+      solution:
+        'I built a CSV-driven sender (name, phone, optional per-row message) with a message template that supports placeholders from any column, and three image modes: draw each person’s name onto one template image, use a per-row image path, or send text-only — all through one reusable send function.',
+      impact: [
+        'Reused across multiple contact-list campaigns without rewriting the script each time.',
+        'Mail-merge image mode turns a plain invite into a personalized one at no extra manual effort.',
+      ],
+      images: [],
+    },
+    10: {
+      title: 'Tableau Dashboard Ecosystem',
+      category: 'Tableau',
+      role: 'Tableau-Certified — practice portfolio + beU Delivery',
+      timeframe: '2025 – 2026',
+      tools: ['Tableau Desktop', 'LOD expressions', 'Parameters', 'Dashboard actions'],
+      overview:
+        'Five self-contained Tableau workbooks — restaurant operations, national retail performance, geography, sports analytics, and macroeconomics — each built from raw data with no starter template, to demonstrate that the underlying analytical skill transfers across domains. This is the same skill set behind the cross-departmental Tableau dashboard ecosystem I built at beU Delivery, used by 32+ people daily.',
+      challenge:
+        'Showing dashboard skill usually means either reusing one familiar dataset or hiding behind a company’s confidential data. Neither actually proves the skill transfers.',
+      solution:
+        'I built one consistent design system across five unrelated domains: a restaurant-operations dashboard with a live what-if price simulator, a national-retail dashboard with parameter-driven regional maps and Pareto customer segmentation, a geography explorer built on a raw world-cities table with no official indicator series, a 154-year sports-history dashboard, and a global-economic-indicators dashboard — using LOD expressions, running/cumulative table calculations, and dashboard actions throughout.',
+      impact: [
+        'On the restaurant dashboard, the cost-structure view surfaced a concrete, dollar-quantified finding: 41 of 55 "Other Cash Out" entries (74.5%) were tagged "Uncategorized," totaling $129,915 in unclassified spend — flagged directly on the dashboard as an owner-review callout, not buried in a footnote.',
+        'At beU Delivery, the same skill set built a Tableau ecosystem now used by 32+ daily users across all business units.',
+      ],
+      images: [],
     },
     3: {
       title: 'Personal Portfolio Website',
       category: 'React · Web Development',
       role: 'Full-Stack Developer',
       timeframe: '2024 – Present',
-      tools: ['React', 'JavaScript', 'Bootstrap', 'GitHub Pages'],
+      tools: ['React', 'JavaScript', 'GitHub Pages'],
       overview:
         'This site — a fast, discoverable personal portfolio designed and built from scratch in React to showcase my data and product work and attract remote opportunities.',
       challenge:
@@ -203,14 +299,17 @@ function PortfolioDetails() {
         <section id="portfolio-details" className="portfolio-details section">
           <div className="container" data-aos="fade-up" data-aos-delay="100">
             <div className="row gy-4">
-              <div className="col-lg-8">
-                <div className="portfolio-details-slider">
-                  {project.images.map((image, index) => (
-                    <img key={index} src={image} alt={`${project.title} — screenshot ${index + 1}`} className="img-fluid" loading={index === 0 ? 'eager' : 'lazy'} />
-                  ))}
+              {project.images.length > 0 && (
+                <div className="col-lg-8">
+                  <div className="portfolio-details-slider">
+                    {project.images.map((image, index) => (
+                      <img key={index} src={image} alt={`${project.title} — screenshot ${index + 1}`} className="img-fluid" loading={index === 0 ? 'eager' : 'lazy'} />
+                    ))}
+                  </div>
+                  {project.imagesNote && <p className="images-note"><em>{project.imagesNote}</em></p>}
                 </div>
-              </div>
-              <div className="col-lg-4">
+              )}
+              <div className={project.images.length > 0 ? 'col-lg-4' : 'col-lg-8 mx-auto'}>
                 <div className="portfolio-info" data-aos="fade-up" data-aos-delay="200">
                   <h3>Project Information</h3>
                   <ul>

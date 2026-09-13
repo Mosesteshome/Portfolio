@@ -859,6 +859,25 @@ section,
   transition: 0.3s;
 }
 
+.portfolio .portfolio-content .portfolio-icon-tile {
+  height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--accent-color) 0%, color-mix(in srgb, var(--accent-color), black 35%) 100%);
+  transition: 0.3s;
+}
+
+.portfolio .portfolio-content .portfolio-icon-tile i {
+  font-size: 64px;
+  color: #ffffff;
+  opacity: 0.9;
+}
+
+.portfolio .portfolio-content:hover .portfolio-icon-tile {
+  transform: scale(1.1);
+}
+
 .portfolio .portfolio-content .portfolio-info {
   opacity: 0;
   position: absolute;
@@ -1176,6 +1195,12 @@ section,
 --------------------------------------------------------------*/
 .portfolio-details .portfolio-details-slider img {
   width: 100%;
+}
+
+.portfolio-details .images-note {
+  margin-top: 10px;
+  font-size: 13px;
+  color: color-mix(in srgb, var(--default-color), transparent 40%);
 }
 
 .portfolio-details .portfolio-details-slider .swiper-pagination {

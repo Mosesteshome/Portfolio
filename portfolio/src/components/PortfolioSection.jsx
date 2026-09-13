@@ -2,7 +2,9 @@ import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 import RHISN1 from "./assets/img/portfolio/RHISNproject/1.png";
 import website from "./assets/img/portfolio/website-portfolio.png";
-import streamlit1 from "./assets/img/portfolio/Streamlit/1.jpeg";
+import streamlitMockup from "./assets/img/portfolio/Streamlit/streamlit-mockup.png";
+import flaskMockup from "./assets/img/portfolio/beu-ops-dashboard/flask-mockup.png";
+import beuWebsiteCard from "./assets/img/portfolio/beu-website/beu-website-card.png";
 import yebenfund from "./assets/img/portfolio/yebenfund.png";
 import gametracker1 from "./assets/img/portfolio/game-tracker/1.png";
 
@@ -63,10 +65,11 @@ const PortfolioSection = () => {
             <li data-filter="*" className="filter-active">
               All
             </li>
-            <li data-filter=".filter-app">Power bi</li>
+            <li data-filter=".filter-app">Power BI</li>
             <li data-filter=".filter-product">App</li>
             <li data-filter=".filter-branding">Website</li>
             <li data-filter=".filter-books">Python</li>
+            <li data-filter=".filter-tableau">Tableau</li>
           </ul>
           <div
             className="row gy-4 isotope-container"
@@ -142,9 +145,9 @@ const PortfolioSection = () => {
 
               <div className="col-lg-4 col-md-6 portfolio-item isotope-item filter-books">
                 <div className="portfolio-content h-100 animate__animated">
-                  <img src={streamlit1} className="img-fluid" alt="Streamlit and SQL analytics dashboard by Muse Teshome" loading="lazy" />
+                  <img src={streamlitMockup} className="img-fluid" alt="Illustrative mockup of the Streamlit reporting dashboard built by Muse Teshome (sample data)" loading="lazy" />
                   <div className="portfolio-info">
-                    <h4>beU Delivery Operations Analytics</h4>
+                    <h4>beU Delivery Streamlit Dashboard</h4>
                     <p>Python · SQL · Streamlit</p>
                     <Link
                       to="/portfolio-details/2"
@@ -153,15 +156,106 @@ const PortfolioSection = () => {
                     >
                       <i className="bi bi-link-45deg"></i>
                     </Link>
-                
+                  </div>
+                </div>
+              </div>
+
+              <div className="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
+                <div className="portfolio-content h-100 animate__animated">
+                  <img src={flaskMockup} className="img-fluid" alt="Illustrative mockup of the Flask ops reporting dashboard built by Muse Teshome (sample data)" loading="lazy" />
+                  <div className="portfolio-info">
+                    <h4>beU Ops Dashboard (Flask)</h4>
+                    <p>Python · Flask · SQL · ECharts</p>
+                    <Link
+                      to="/portfolio-details/6"
+                      title="More Details"
+                      className="details-link"
+                    >
+                      <i className="bi bi-link-45deg"></i>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+
+              <div className="col-lg-4 col-md-6 portfolio-item isotope-item filter-branding">
+                <div className="portfolio-content h-100 animate__animated">
+                  <img src={beuWebsiteCard} className="img-fluid" alt="beU delivery marketing website built by Muse Teshome" loading="lazy" />
+                  <div className="portfolio-info">
+                    <h4>beU Delivery — Marketing Website</h4>
+                    <p>Next.js · TypeScript · Tailwind</p>
+                    <Link
+                      to="/portfolio-details/7"
+                      title="More Details"
+                      className="details-link"
+                    >
+                      <i className="bi bi-link-45deg"></i>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+
+              <div className="col-lg-4 col-md-6 portfolio-item isotope-item filter-books">
+                <div className="portfolio-content h-100 animate__animated">
+                  <div className="portfolio-icon-tile">
+                    <i className="bi bi-bank"></i>
+                  </div>
+                  <div className="portfolio-info">
+                    <h4>Bank SMS Parser</h4>
+                    <p>Python</p>
+                    <Link
+                      to="/portfolio-details/8"
+                      title="More Details"
+                      className="details-link"
+                    >
+                      <i className="bi bi-link-45deg"></i>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+
+              <div className="col-lg-4 col-md-6 portfolio-item isotope-item filter-books">
+                <div className="portfolio-content h-100 animate__animated">
+                  <div className="portfolio-icon-tile">
+                    <i className="bi bi-whatsapp"></i>
+                  </div>
+                  <div className="portfolio-info">
+                    <h4>WhatsApp Campaign Sender</h4>
+                    <p>Python</p>
+                    <Link
+                      to="/portfolio-details/9"
+                      title="More Details"
+                      className="details-link"
+                    >
+                      <i className="bi bi-link-45deg"></i>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+
+              <div className="col-lg-4 col-md-6 portfolio-item isotope-item filter-tableau">
+                <div className="portfolio-content h-100 animate__animated">
+                  <div className="portfolio-icon-tile">
+                    <i className="bi bi-bar-chart-line"></i>
+                  </div>
+                  <div className="portfolio-info">
+                    <h4>Tableau Dashboard Ecosystem</h4>
+                    <p>Tableau</p>
+                    <Link
+                      to="/portfolio-details/10"
+                      title="More Details"
+                      className="details-link"
+                    >
+                      <i className="bi bi-link-45deg"></i>
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
     </section>
   );
 };
+
 
 export default PortfolioSection;
