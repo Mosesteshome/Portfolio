@@ -5,7 +5,11 @@ import website from "./assets/img/portfolio/website-portfolio.png";
 import streamlitMockup from "./assets/img/portfolio/Streamlit/streamlit-mockup.png";
 import flaskMockup from "./assets/img/portfolio/beu-ops-dashboard/flask-mockup.png";
 import beuWebsiteReal from "./assets/img/portfolio/beu-website/beu-website-real.png";
-import tableau1 from "./assets/img/portfolio/tableau/tableau-1.png";
+import restaurant1 from "./assets/img/portfolio/tableau/restaurant/1-sales-pulse.png";
+import retail1 from "./assets/img/portfolio/tableau/retail/1-sales-regional.png";
+import geo1 from "./assets/img/portfolio/tableau/geography/1-regional-indicator-explorer.png";
+import sports1 from "./assets/img/portfolio/tableau/sports/1-league-performance.png";
+import econ1 from "./assets/img/portfolio/tableau/economic/1-economic-indicator-analysis.png";
 import yebenfund from "./assets/img/portfolio/yebenfund.png";
 import gametracker1 from "./assets/img/portfolio/game-tracker/1.png";
 
@@ -233,12 +237,80 @@ const PortfolioSection = () => {
 
               <div className="col-lg-4 col-md-6 portfolio-item isotope-item filter-dashboard">
                 <div className="portfolio-content h-100 animate__animated">
-                  <img src={tableau1} className="img-fluid" alt="Illustrative Tableau-style mockup for the Tableau dashboard ecosystem built by Muse Teshome (sample data)" loading="lazy" />
+                  <img src={restaurant1} className="img-fluid" alt="Tableau restaurant operations dashboard built by Muse Teshome" loading="lazy" />
                   <div className="portfolio-info">
-                    <h4>Tableau Dashboard Ecosystem</h4>
+                    <h4>Tableau — Restaurant Operations</h4>
                     <p>Tableau</p>
                     <Link
                       to="/portfolio-details/10"
+                      title="More Details"
+                      className="details-link"
+                    >
+                      <i className="bi bi-link-45deg"></i>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+
+              <div className="col-lg-4 col-md-6 portfolio-item isotope-item filter-dashboard">
+                <div className="portfolio-content h-100 animate__animated">
+                  <img src={retail1} className="img-fluid" alt="Tableau national retail performance dashboard built by Muse Teshome" loading="lazy" />
+                  <div className="portfolio-info">
+                    <h4>Tableau — National Retail Performance</h4>
+                    <p>Tableau</p>
+                    <Link
+                      to="/portfolio-details/11"
+                      title="More Details"
+                      className="details-link"
+                    >
+                      <i className="bi bi-link-45deg"></i>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+
+              <div className="col-lg-4 col-md-6 portfolio-item isotope-item filter-dashboard">
+                <div className="portfolio-content h-100 animate__animated">
+                  <img src={geo1} className="img-fluid" alt="Tableau geography explorer dashboard built by Muse Teshome" loading="lazy" />
+                  <div className="portfolio-info">
+                    <h4>Tableau — Geography Explorer</h4>
+                    <p>Tableau</p>
+                    <Link
+                      to="/portfolio-details/12"
+                      title="More Details"
+                      className="details-link"
+                    >
+                      <i className="bi bi-link-45deg"></i>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+
+              <div className="col-lg-4 col-md-6 portfolio-item isotope-item filter-dashboard">
+                <div className="portfolio-content h-100 animate__animated">
+                  <img src={sports1} className="img-fluid" alt="Tableau sports analytics dashboard built by Muse Teshome" loading="lazy" />
+                  <div className="portfolio-info">
+                    <h4>Tableau — Sports Analytics</h4>
+                    <p>Tableau</p>
+                    <Link
+                      to="/portfolio-details/13"
+                      title="More Details"
+                      className="details-link"
+                    >
+                      <i className="bi bi-link-45deg"></i>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+
+              <div className="col-lg-4 col-md-6 portfolio-item isotope-item filter-dashboard">
+                <div className="portfolio-content h-100 animate__animated">
+                  <img src={econ1} className="img-fluid" alt="Tableau global economic indicators dashboard built by Muse Teshome" loading="lazy" />
+                  <div className="portfolio-info">
+                    <h4>Tableau — Global Economic Indicators</h4>
+                    <p>Tableau</p>
+                    <Link
+                      to="/portfolio-details/14"
                       title="More Details"
                       className="details-link"
                     >

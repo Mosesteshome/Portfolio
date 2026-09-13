@@ -15,8 +15,18 @@ import flaskMockup from './assets/img/portfolio/beu-ops-dashboard/flask-mockup.p
 import flaskTrend from './assets/img/portfolio/beu-ops-dashboard/flask-trend.png';
 import flaskReports from './assets/img/portfolio/beu-ops-dashboard/flask-reports.png';
 import beuWebsiteReal from './assets/img/portfolio/beu-website/beu-website-real.png';
-import tableau1 from './assets/img/portfolio/tableau/tableau-1.png';
-import tableau2 from './assets/img/portfolio/tableau/tableau-2.png';
+import restaurant1 from './assets/img/portfolio/tableau/restaurant/1-sales-pulse.png';
+import restaurant2 from './assets/img/portfolio/tableau/restaurant/2-menu-profitability.png';
+import restaurant3 from './assets/img/portfolio/tableau/restaurant/3-cost-structure.png';
+import retail1 from './assets/img/portfolio/tableau/retail/1-sales-regional.png';
+import retail2 from './assets/img/portfolio/tableau/retail/2-customer-segmentation.png';
+import retail3 from './assets/img/portfolio/tableau/retail/3-sales-forecast.png';
+import geo1 from './assets/img/portfolio/tableau/geography/1-regional-indicator-explorer.png';
+import geo2 from './assets/img/portfolio/tableau/geography/2-trend-comparison.png';
+import sports1 from './assets/img/portfolio/tableau/sports/1-league-performance.png';
+import sports2 from './assets/img/portfolio/tableau/sports/2-opponent-clustering.png';
+import sports3 from './assets/img/portfolio/tableau/sports/3-season-story.png';
+import econ1 from './assets/img/portfolio/tableau/economic/1-economic-indicator-analysis.png';
 import yebenfund from './assets/img/portfolio/yebenfund.png';
 import gametracker1 from './assets/img/portfolio/game-tracker/1.png';
 import gametracker2 from './assets/img/portfolio/game-tracker/2.png';
@@ -143,23 +153,97 @@ function PortfolioDetails() {
       images: [],
     },
     10: {
-      title: 'Tableau Dashboard Ecosystem',
+      title: 'Tableau — Restaurant Operations (4 Kilo Ertib House)',
       category: 'Tableau',
-      role: 'Tableau-Certified — practice portfolio + beU Delivery',
-      timeframe: '2025 – 2026',
-      tools: ['Tableau Desktop', 'LOD expressions', 'Parameters', 'Dashboard actions'],
+      role: 'Tableau-Certified — practice portfolio',
+      timeframe: '2026',
+      tools: ['Tableau Desktop', 'LOD expressions', 'Parameters', 'What-if analysis'],
       overview:
-        'Five self-contained Tableau workbooks — restaurant operations, national retail performance, geography, sports analytics, and macroeconomics — each built from raw data with no starter template, to demonstrate that the underlying analytical skill transfers across domains. This is the same skill set behind the cross-departmental Tableau dashboard ecosystem I built at beU Delivery, used by 32+ people daily.',
+        'A three-dashboard Tableau workbook for a single-location restaurant, covering day-to-day sales health, menu profitability, and cost structure — built from raw data with no starter template. One of five workbooks in a practice portfolio spanning unrelated industries; see the others under the Tableau filter.',
       challenge:
-        'Showing dashboard skill usually means either reusing one familiar dataset or hiding behind a company’s confidential data. Neither actually proves the skill transfers.',
+        'A single-location restaurant needed to see, in one place, whether the business is healthy day to day, which menu items are actually worth keeping, and where its cost structure is under control.',
       solution:
-        'I built one consistent design system across five unrelated domains: a restaurant-operations dashboard with a live what-if price simulator, a national-retail dashboard with parameter-driven regional maps and Pareto customer segmentation, a geography explorer built on a raw world-cities table with no official indicator series, a 154-year sports-history dashboard, and a global-economic-indicators dashboard — using LOD expressions, running/cumulative table calculations, and dashboard actions throughout.',
+        'Sales Pulse tracks revenue trend, a 7-day moving average, transaction volume, and a day-of-week × item heatmap. Menu Profitability pairs a Menu-Price-vs-Ingredient-Cost bullet chart with a units-vs-margin scatter plot, a cost-composition treemap, and a live what-if price simulator — drag a parameter, watch projected margin recalculate. Cost Structure breaks fixed vs. running costs and tracks cumulative revenue against cumulative supply cost.',
       impact: [
-        'On the restaurant dashboard, the cost-structure view surfaced a concrete, dollar-quantified finding: 41 of 55 "Other Cash Out" entries (74.5%) were tagged "Uncategorized," totaling $129,915 in unclassified spend — flagged directly on the dashboard as an owner-review callout, not buried in a footnote.',
-        'At beU Delivery, the same skill set built a Tableau ecosystem now used by 32+ daily users across all business units.',
+        '397,728 in revenue across 2,249 transactions (176.8 average order value) tracked live in Sales Pulse.',
+        'The Cost Structure dashboard\'s "Owner Review Flag" surfaces a concrete, dollar-quantified finding directly on the dashboard — not buried in a footnote: 41 of 55 "Other Cash Out" entries (74.5%) were tagged "Uncategorized," totaling 129,915 in unclassified spend.',
+        'The what-if price simulator lets the owner test a menu price change and see projected margin (e.g., 0.6459) update instantly.',
       ],
-      images: [tableau1, tableau2],
-      imagesNote: "Stylized representative mockups, not exports from the actual workbooks — this environment can't render .twbx files to images, so layouts and data here are illustrative of the workbooks' real content (see the write-up), not literal screenshots.",
+      images: [restaurant1, restaurant2, restaurant3],
+    },
+    11: {
+      title: 'Tableau — National Retail Performance',
+      category: 'Tableau',
+      role: 'Tableau-Certified — practice portfolio',
+      timeframe: '2026',
+      tools: ['Tableau Desktop', 'FIXED LOD expressions', 'Parameters', 'Geographic mapping'],
+      overview:
+        'A three-dashboard Tableau workbook covering regional sales performance, customer segmentation, and forecasting for a national retail dataset. One of five workbooks in a practice portfolio spanning unrelated industries.',
+      challenge:
+        'Standard retail-analytics territory, done properly: where is the business strong regionally, which customers actually drive revenue, and is the trend moving the right direction.',
+      solution:
+        'Sales & Regional Performance maps state-level sales with a parameter toggle to switch the color/size metric between Sales, Profit, and Order Count. Customer Segmentation isolates a top-20%-by-spend customer tier via a FIXED LOD percentile calculation and plots a Pareto customer-concentration curve. Sales Forecast tracks month-over-month variance against the trailing month, computed live.',
+      impact: [
+        '2,297,201 in total sales, 286,397 total profit, and 5,009 orders tracked across the mapped US regions.',
+        'Top-20%-by-spend customer tier isolated with a FIXED LOD calculation, independent of whatever else is on the view.',
+        'Month-over-month sales variance (e.g., -0.2923) computed live rather than hard-coded.',
+      ],
+      images: [retail1, retail2, retail3],
+    },
+    12: {
+      title: 'Tableau — Geography Explorer',
+      category: 'Tableau',
+      role: 'Tableau-Certified — practice portfolio',
+      timeframe: '2026',
+      tools: ['Tableau Desktop', 'Custom geocoding', 'FIXED LOD expressions', 'Parameters'],
+      overview:
+        'A geographic analytics dashboard built on a raw world-cities reference table with no official indicator series — mapping 236 countries and 34,021 cities. One of five workbooks in a practice portfolio spanning unrelated industries.',
+      challenge:
+        'This one started as a constraint, not a clean brief: the source data had no official World Bank/UN indicator series to work with, just a raw world-cities table. Could a genuinely useful geographic analysis still come out of that?',
+      solution:
+        'Regional Indicator Explorer maps country-level metrics with a parameter-driven color toggle (derived City Count vs. Subregion Count) and a territory-vs-global-average comparison built on a FIXED LOD expression. Trend Comparison substitutes six custom territory-group small multiples for a missing time dimension.',
+      impact: [
+        '236 countries and 34,021 cities mapped, averaging 12.37 subregions per country.',
+        'A footnote states plainly that City Count/Subregion Count stand in for the missing official indicator series, with a one-line note on how to re-point the calculation once real indicator data is available — honest about the data limitation rather than faking numbers.',
+      ],
+      images: [geo1, geo2],
+    },
+    13: {
+      title: 'Tableau — Sports Analytics (England, 1872–2026)',
+      category: 'Tableau',
+      role: 'Tableau-Certified — practice portfolio',
+      timeframe: '2026',
+      tools: ['Tableau Desktop', 'Context filters', 'Clustering', 'Tableau Story'],
+      overview:
+        '154 years of England football results (1,098 matches) analyzed across three dashboards: league performance, opponent clustering, and a season story. One of five workbooks in a practice portfolio spanning unrelated industries.',
+      challenge:
+        '154 years of match results — what does England\'s competitive record actually look like, and how does form vary by opponent and by era?',
+      solution:
+        'League Performance tracks headline KPIs against a live Excel connection filtered down to England\'s matches via a CONTEXT FILTER, so every other filter and LOD calc computes against the pre-filtered ~1,098-row set instead of re-scanning the full ~49,520-row source on every interaction. Opponent Clustering reframes clustering at the team level — since no player-level data exists, each mark is one of the 90 countries England has played, positioned and colored by performance profile. Season Story Overview turns the numbers into a 4-panel narrative.',
+      impact: [
+        '57.5% career win rate across 1,098 matches (631 W, 259 D, 208 L) — 2,401 goals for vs. 1,053 against.',
+        'Best-ever decade identified as the 1890s (24 W–4 D–2 L, 80% win rate); standout result a 13–0 win over Northern Ireland (18 Feb 1882), England\'s largest-ever win margin.',
+        'A documented performance note on using a context filter to keep every interaction fast against a live ~49.5K-row source.',
+      ],
+      images: [sports1, sports2, sports3],
+    },
+    14: {
+      title: 'Tableau — Global Economic Indicators',
+      category: 'Tableau',
+      role: 'Tableau-Certified — practice portfolio',
+      timeframe: '2026',
+      tools: ['Tableau Desktop', 'Parameters', 'Correlation analysis'],
+      overview:
+        'A Gapminder-style economic analysis dashboard spanning 142 countries across 5 continents, 1952–2007. One of five workbooks in a practice portfolio spanning unrelated industries.',
+      challenge:
+        'Show macro-level economic trends — GDP per capita and life expectancy — across continents and five decades in one readable view, without it turning into a wall of numbers.',
+      solution:
+        'One dashboard combines headline KPIs, a GDP-by-continent distribution view, an indicator trend by continent from 1952–2007, and a GDP-vs-life-expectancy correlation scatter with a trend line — with parameters exposed to swap the year and the scatter\'s Y-axis metric.',
+      impact: [
+        '142 countries tracked; 2007 averages of 67.01 years life expectancy and 11,680 GDP per capita.',
+        'Latest year-over-year GDP-per-capita change (0.1777) computed live rather than hard-coded.',
+      ],
+      images: [econ1],
     },
     3: {
       title: 'Personal Portfolio Website',
