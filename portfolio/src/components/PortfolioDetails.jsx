@@ -9,8 +9,14 @@ import RHISN4 from './assets/img/portfolio/RHISNproject/4.png';
 import RHISN5 from './assets/img/portfolio/RHISNproject/5.png';
 import website from './assets/img/portfolio/website-portfolio.png';
 import streamlitMockup from './assets/img/portfolio/Streamlit/streamlit-mockup.png';
+import streamlitOverview from './assets/img/portfolio/Streamlit/streamlit-overview.png';
+import streamlitDetail from './assets/img/portfolio/Streamlit/streamlit-detail.png';
 import flaskMockup from './assets/img/portfolio/beu-ops-dashboard/flask-mockup.png';
-import beuWebsiteCard from './assets/img/portfolio/beu-website/beu-website-card.png';
+import flaskTrend from './assets/img/portfolio/beu-ops-dashboard/flask-trend.png';
+import flaskReports from './assets/img/portfolio/beu-ops-dashboard/flask-reports.png';
+import beuWebsiteReal from './assets/img/portfolio/beu-website/beu-website-real.png';
+import tableau1 from './assets/img/portfolio/tableau/tableau-1.png';
+import tableau2 from './assets/img/portfolio/tableau/tableau-2.png';
 import yebenfund from './assets/img/portfolio/yebenfund.png';
 import gametracker1 from './assets/img/portfolio/game-tracker/1.png';
 import gametracker2 from './assets/img/portfolio/game-tracker/2.png';
@@ -56,8 +62,8 @@ function PortfolioDetails() {
         'Part of the pipeline suite that saves 5+ hours per department each week.',
         'One of 9+ analytics solutions I shipped and still the most-used day-to-day.',
       ],
-      images: [streamlitMockup],
-      imagesNote: 'Illustrative mockup with placeholder data — not a real production screenshot.',
+      images: [streamlitMockup, streamlitOverview, streamlitDetail],
+      imagesNote: 'Illustrative mockups with placeholder data — not real production screenshots.',
     },
     6: {
       title: 'beU Ops Dashboard (Flask)',
@@ -76,8 +82,8 @@ function PortfolioDetails() {
         'Cache-first design keeps every page fast without adding load to production.',
         'Documented architecture (README, codebase walkthrough, refresh-architecture notes) for easy handoff.',
       ],
-      images: [flaskMockup],
-      imagesNote: 'Illustrative mockup with placeholder data — not a real production screenshot.',
+      images: [flaskMockup, flaskTrend, flaskReports],
+      imagesNote: 'Illustrative mockups with placeholder data — not real production screenshots.',
     },
     7: {
       title: 'beU Delivery — Marketing Website',
@@ -97,8 +103,7 @@ function PortfolioDetails() {
         'SEO/structured-data setup makes the site directly readable by search engines and AI crawlers.',
         'Laid the groundwork (shared types, reserved API app) for a future dynamic ordering backend.',
       ],
-      images: [beuWebsiteCard],
-      imagesNote: 'Stylized brand card built from the site’s real logo, copy, and colors (not a raw page screenshot).',
+      images: [beuWebsiteReal],
     },
     8: {
       title: 'Bank SMS Parser',
@@ -153,7 +158,8 @@ function PortfolioDetails() {
         'On the restaurant dashboard, the cost-structure view surfaced a concrete, dollar-quantified finding: 41 of 55 "Other Cash Out" entries (74.5%) were tagged "Uncategorized," totaling $129,915 in unclassified spend — flagged directly on the dashboard as an owner-review callout, not buried in a footnote.',
         'At beU Delivery, the same skill set built a Tableau ecosystem now used by 32+ daily users across all business units.',
       ],
-      images: [],
+      images: [tableau1, tableau2],
+      imagesNote: "Stylized representative mockups, not exports from the actual workbooks — this environment can't render .twbx files to images, so layouts and data here are illustrative of the workbooks' real content (see the write-up), not literal screenshots.",
     },
     3: {
       title: 'Personal Portfolio Website',
