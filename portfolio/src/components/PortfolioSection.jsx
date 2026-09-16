@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import RHISN1 from "./assets/img/portfolio/RHISNproject/1.png";
 import website from "./assets/img/portfolio/website-portfolio.png";
 import streamlitMockup from "./assets/img/portfolio/Streamlit/streamlit-mockup.png";
-import flaskMockup from "./assets/img/portfolio/beu-ops-dashboard/flask-mockup.png";
+import flaskOverview from "./assets/img/portfolio/beu-ops-dashboard/1-overview-trend.png";
 import beuWebsiteReal from "./assets/img/portfolio/beu-website/beu-website-real.png";
 import restaurant1 from "./assets/img/portfolio/tableau/restaurant/1-sales-pulse.png";
 import retail1 from "./assets/img/portfolio/tableau/retail/1-sales-regional.png";
@@ -165,7 +165,7 @@ const PortfolioSection = () => {
 
               <div className="col-lg-4 col-md-6 portfolio-item isotope-item filter-dashboard filter-books">
                 <div className="portfolio-content h-100 animate__animated">
-                  <img src={flaskMockup} className="img-fluid" alt="Illustrative mockup of the Flask ops reporting dashboard built by Muse Teshome (sample data)" loading="lazy" />
+                  <img src={flaskOverview} className="img-fluid" alt="Illustrative mockup of the Flask ops reporting dashboard built by Muse Teshome (sample data)" loading="lazy" />
                   <div className="portfolio-info">
                     <h4>beU Ops Dashboard (Flask)</h4>
                     <p>Python · Flask · SQL · ECharts</p>

@@ -19,11 +19,11 @@ const HeroSection = () => {
 
   return (
     <section id="hero" className="hero section dark-background">
-      <img src={hero_bg} alt="Muse Teshome Dejene — Data Analyst & Product Manager" loading="eager" data-aos="fade-in" className="" />
+      <img src={hero_bg} alt="Muse Teshome Dejene — Data Analyst & Software Engineer" loading="eager" data-aos="fade-in" className="" />
       <div className="container" data-aos="fade-up" data-aos-delay="100">
         <h2>Muse Teshome Dejene</h2>
         <p>
-          I'm a <span className="typed" data-typed-items="Data Analyst, Product Manager, Python &amp; SQL Developer, Dashboard Builder">Data Analyst</span>
+          I'm a <span className="typed" data-typed-items="Data Analyst, Software Engineer, Python &amp; SQL Developer, Dashboard Builder">Data Analyst</span>
         </p>
         <p className="hero-availability">Turning data into decisions · Addis Ababa, Ethiopia · <strong>Open to remote roles</strong></p>
         <div className="hero-social" style={{ marginTop: '1rem' }}>

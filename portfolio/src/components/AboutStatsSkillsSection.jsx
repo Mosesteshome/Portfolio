@@ -32,7 +32,7 @@ const AboutStatsSkillsSection = () => {
         <div className="container section-title" data-aos="fade-up">
           <h2>About</h2>
           <p>
-            I am a <b>data analyst</b> and <b>product manager</b> with 3+ years of experience turning complex, multi-source data into decisions that move the business. At <b>beU Delivery</b> I built the analytics foundation the company runs on — a <b>Tableau dashboard ecosystem</b> used by <b>32+ daily users</b> and automated <b>Python &amp; Streamlit</b> reporting pipelines that save <b>5+ hours per department each week</b> — and was promoted from Junior Data Analyst to <b>Product Manager</b> on the strength of that impact. I work fluently across <b>SQL (MySQL, PostgreSQL)</b>, <b>Python</b>, <b>Power BI</b>, <b>Metabase</b>, and <b>BigQuery</b>, and I bring the same data-first thinking to product strategy, cohort &amp; retention analysis, and stakeholder communication. I care about finding the <b>simplest</b> solution that actually works.
+            I am a <b>data analyst</b> and <b>software engineer</b> with 3+ years of experience turning complex, multi-source data into actionable product and business insights. At <b>beU Delivery</b> I built the analytics foundation the company runs on — a <b>Tableau dashboard ecosystem</b> used by <b>32+ daily users</b> and automated <b>Python &amp; Streamlit</b> reporting pipelines that save <b>5+ hours per department each week</b>. I work fluently across <b>SQL (MySQL, PostgreSQL)</b>, <b>Python</b>, <b>Tableau</b>, <b>Power BI</b>, <b>Metabase</b>, and <b>BigQuery</b>, and I bring the same data-first thinking to full-stack product development, cohort &amp; retention analysis, and stakeholder communication. I care about finding the <b>simplest</b> solution that actually works.
           </p>
         </div>
         <div className="container" data-aos="fade-up" data-aos-delay="100">
@@ -41,7 +41,7 @@ const AboutStatsSkillsSection = () => {
               <img src={profile_img} className="img-fluid" alt="Portrait of Muse Teshome Dejene" loading="lazy" />
             </div>
             <div className="col-lg-8 content">
-              <h2>Data Analyst &amp; Product Manager.</h2>
+              <h2>Data Analyst &amp; Software Engineer.</h2>
               <div className="row">
                 <div className="col-lg-6">
                   <ul>
@@ -53,7 +53,7 @@ const AboutStatsSkillsSection = () => {
                 <div className="col-lg-6">
                   <ul>
                     <li><i className="bi bi-chevron-right"></i> <strong>Degree:</strong> <span>BSc, Software Engineering</span></li>
-                    <li><i className="bi bi-chevron-right"></i> <strong>Current:</strong> <span>Product Manager @ beU Delivery</span></li>
+                    <li><i className="bi bi-chevron-right"></i> <strong>Current:</strong> <span>Data Analyst @ beU Delivery</span></li>
                     <li><i className="bi bi-chevron-right"></i> <strong>Remote:</strong> <span>Open to remote roles</span></li>
                   </ul>
                 </div>
