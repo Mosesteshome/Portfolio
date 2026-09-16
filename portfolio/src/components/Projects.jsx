@@ -14,20 +14,132 @@ import yebenfund from './assets/img/portfolio/yebenfund.png';
 import gametracker1 from './assets/img/portfolio/game-tracker/1.png';
 
 const projects = [
-  { id: 1, title: 'Workforce Readiness Dashboard', cat: 'Power BI · M&E Analytics', filter: 'dashboard', img: RHISN1, alt: 'Power BI dashboard built by Muse Teshome' },
-  { id: 3, title: 'Portfolio Website', cat: 'Website Project', filter: 'website', img: website, alt: 'Portfolio website project by Muse Teshome' },
-  { id: 4, title: 'YeBen Endowment Fund', cat: 'Full-Stack Web', filter: 'website', img: yebenfund, alt: 'YeBen Endowment Fund website and mobile app built by Muse Teshome' },
-  { id: 5, title: 'PS House Tracker', cat: 'Progressive Web App · JS', filter: 'website', img: gametracker1, alt: 'PS House PlayStation lounge management system built by Muse Teshome' },
-  { id: 2, title: 'beU Delivery Streamlit Dashboard', cat: 'Python · SQL · Streamlit', filter: 'dashboard', filter2: 'python', img: streamlitMockup, alt: 'Illustrative mockup of the Streamlit reporting dashboard built by Muse Teshome (sample data)' },
-  { id: 6, title: 'beU Ops Dashboard (Flask)', cat: 'Python · Flask · SQL · ECharts', filter: 'dashboard', filter2: 'python', img: flaskOverview, alt: 'Illustrative mockup of the Flask ops reporting dashboard built by Muse Teshome (sample data)' },
-  { id: 7, title: 'beU Delivery — Marketing Website', cat: 'Next.js · TypeScript · Tailwind', filter: 'website', img: beuWebsiteReal, alt: 'beU delivery marketing website built by Muse Teshome' },
-  { id: 8, title: 'Bank SMS Parser', cat: 'Python', filter: 'python', icon: 'bi-bank' },
-  { id: 9, title: 'WhatsApp Campaign Sender', cat: 'Python', filter: 'python', icon: 'bi-whatsapp' },
-  { id: 10, title: 'Tableau — Restaurant Operations', cat: 'Tableau', filter: 'dashboard', img: restaurant1, alt: 'Tableau restaurant operations dashboard built by Muse Teshome' },
-  { id: 11, title: 'Tableau — National Retail Performance', cat: 'Tableau', filter: 'dashboard', img: retail1, alt: 'Tableau national retail performance dashboard built by Muse Teshome' },
-  { id: 12, title: 'Tableau — Geography Explorer', cat: 'Tableau', filter: 'dashboard', img: geo1, alt: 'Tableau geography explorer dashboard built by Muse Teshome' },
-  { id: 13, title: 'Tableau — Sports Analytics', cat: 'Tableau', filter: 'dashboard', img: sports1, alt: 'Tableau sports analytics dashboard built by Muse Teshome' },
-  { id: 14, title: 'Tableau — Global Economic Indicators', cat: 'Tableau', filter: 'dashboard', img: econ1, alt: 'Tableau global economic indicators dashboard built by Muse Teshome' },
+  {
+    id: 1,
+    title: 'Workforce Readiness Dashboard',
+    cat: 'Power BI · M&E Analytics',
+    desc: 'Interactive Power BI reporting system tracking employment outcomes across a multi-site NGO workforce program.',
+    filter: 'dashboard',
+    img: RHISN1,
+    alt: 'Power BI dashboard built by Muse Teshome',
+  },
+  {
+    id: 3,
+    title: 'Portfolio Website',
+    cat: 'Website Project',
+    desc: 'This site — a fast, SEO-ready personal portfolio designed and built from scratch in React.',
+    filter: 'website',
+    img: website,
+    alt: 'Portfolio website project by Muse Teshome',
+  },
+  {
+    id: 4,
+    title: 'YeBen Endowment Fund',
+    cat: 'Full-Stack Web',
+    desc: 'Full web platform and companion Flutter mobile app for a nonprofit helping Ethiopian college students, built and launched solo.',
+    filter: 'website',
+    img: yebenfund,
+    alt: 'YeBen Endowment Fund website and mobile app built by Muse Teshome',
+  },
+  {
+    id: 5,
+    title: 'PS House Tracker',
+    cat: 'Progressive Web App · JS',
+    desc: 'Offline-first PWA that runs console rentals, snack sales, and a PIN-protected revenue dashboard for a gaming lounge.',
+    filter: 'website',
+    img: gametracker1,
+    alt: 'PS House PlayStation lounge management system built by Muse Teshome',
+  },
+  {
+    id: 2,
+    title: 'beU Delivery Streamlit Dashboard',
+    cat: 'Python · SQL · Streamlit',
+    desc: 'Self-serve Streamlit reporting tool with 60+ report views spanning cancellations, drivers, CRM, and payments.',
+    filter: 'dashboard',
+    filter2: 'python',
+    img: streamlitMockup,
+    alt: 'Illustrative mockup of the Streamlit reporting dashboard built by Muse Teshome (sample data)',
+  },
+  {
+    id: 6,
+    title: 'beU Ops Dashboard (Flask)',
+    cat: 'Python · Flask · SQL · ECharts',
+    desc: 'Self-hosted Flask dashboard built to replace a paid, per-user Tableau/Power BI license at zero recurring cost.',
+    filter: 'dashboard',
+    filter2: 'python',
+    img: flaskOverview,
+    alt: 'Illustrative mockup of the Flask ops reporting dashboard built by Muse Teshome (sample data)',
+  },
+  {
+    id: 7,
+    title: 'beU Delivery — Marketing Website',
+    cat: 'Next.js · TypeScript · Tailwind',
+    desc: 'The live public marketing site for beU delivery, built as a fast statically-exported Next.js site.',
+    filter: 'website',
+    img: beuWebsiteReal,
+    alt: 'beU delivery marketing website built by Muse Teshome',
+  },
+  {
+    id: 8,
+    title: 'Bank SMS Parser',
+    cat: 'Python',
+    desc: 'Python pipeline turning bank and mobile-money SMS into clean spreadsheets, with missing-transaction detection.',
+    filter: 'python',
+    icon: 'bi-bank',
+  },
+  {
+    id: 9,
+    title: 'WhatsApp Campaign Sender',
+    cat: 'Python',
+    desc: 'Reusable Python tool for sending personalized WhatsApp messages, with optional mail-merge images, to a CSV list.',
+    filter: 'python',
+    icon: 'bi-whatsapp',
+  },
+  {
+    id: 10,
+    title: 'Tableau — Restaurant Operations',
+    cat: 'Tableau',
+    desc: 'Three-dashboard workbook covering day-to-day sales health, menu profitability, and cost structure.',
+    filter: 'dashboard',
+    img: restaurant1,
+    alt: 'Tableau restaurant operations dashboard built by Muse Teshome',
+  },
+  {
+    id: 11,
+    title: 'Tableau — National Retail Performance',
+    cat: 'Tableau',
+    desc: 'Three-dashboard workbook covering regional sales performance, customer segmentation, and forecasting.',
+    filter: 'dashboard',
+    img: retail1,
+    alt: 'Tableau national retail performance dashboard built by Muse Teshome',
+  },
+  {
+    id: 12,
+    title: 'Tableau — Geography Explorer',
+    cat: 'Tableau',
+    desc: 'Geographic analytics dashboard mapping 236 countries and 34,021 cities from a raw world-cities table.',
+    filter: 'dashboard',
+    img: geo1,
+    alt: 'Tableau geography explorer dashboard built by Muse Teshome',
+  },
+  {
+    id: 13,
+    title: 'Tableau — Sports Analytics',
+    cat: 'Tableau',
+    desc: '154 years of England football results analyzed across league performance, opponent clustering, and a season story.',
+    filter: 'dashboard',
+    img: sports1,
+    alt: 'Tableau sports analytics dashboard built by Muse Teshome',
+  },
+  {
+    id: 14,
+    title: 'Tableau — Global Economic Indicators',
+    cat: 'Tableau',
+    desc: 'Gapminder-style economic dashboard spanning 142 countries and 5 continents, 1952–2007.',
+    filter: 'dashboard',
+    img: econ1,
+    alt: 'Tableau global economic indicators dashboard built by Muse Teshome',
+  },
 ];
 
 const filters = [
@@ -59,20 +171,19 @@ const Projects = () => {
           </button>
         ))}
       </div>
-      <div>
+      <div className="project-list">
         {visible.map((p) => (
-          <div className="project-row" key={p.id}>
-            <Link to={`/portfolio-details/${p.id}`} style={{ display: 'flex', gap: 16, alignItems: 'center', flex: 1, minWidth: 0 }}>
-              <div className={p.img ? 'thumb' : 'thumb icon-tile'}>
-                {p.img ? <img src={p.img} alt={p.alt} loading="lazy" /> : <i className={`bi ${p.icon}`}></i>}
-              </div>
-              <div className="info">
-                <h3>{p.title}</h3>
-                <p className="project-cat">{p.cat}</p>
-              </div>
-              <span className="arrow"><i className="bi bi-arrow-right"></i></span>
-            </Link>
-          </div>
+          <Link to={`/portfolio-details/${p.id}`} className="project-row" key={p.id}>
+            <div className={p.img ? 'thumb' : 'thumb icon-tile'}>
+              {p.img ? <img src={p.img} alt={p.alt} loading="lazy" /> : <i className={`bi ${p.icon}`}></i>}
+            </div>
+            <div className="info">
+              <h3>{p.title}</h3>
+              <p className="project-cat">{p.cat}</p>
+              <p className="project-desc">{p.desc}</p>
+              <span className="row-cta">View project <i className="bi bi-arrow-right"></i></span>
+            </div>
+          </Link>
         ))}
       </div>
     </section>
