@@ -12,7 +12,7 @@ import streamlitMockup from './assets/img/portfolio/Streamlit/streamlit-mockup.p
 import streamlitOverview from './assets/img/portfolio/Streamlit/streamlit-overview.png';
 import streamlitDetail from './assets/img/portfolio/Streamlit/streamlit-detail.png';
 import flaskOverview from './assets/img/portfolio/beu-ops-dashboard/1-overview-trend.png';
-import flaskLogistics from './assets/img/portfolio/beu-ops-dashboard/2-logistics.png';
+import flaskDeptView from './assets/img/portfolio/beu-ops-dashboard/2-department-view.png';
 import beuWebsiteReal from './assets/img/portfolio/beu-website/beu-website-real.png';
 import restaurant1 from './assets/img/portfolio/tableau/restaurant/1-sales-pulse.png';
 import restaurant2 from './assets/img/portfolio/tableau/restaurant/2-menu-profitability.png';
@@ -81,18 +81,18 @@ function PortfolioDetails() {
       timeframe: '2026',
       tools: ['Flask 3', 'SQLAlchemy / PyMySQL', 'Jinja', 'ECharts', 'cPanel / Passenger WSGI'],
       overview:
-        'A second-generation internal admin/reporting tool: department dashboards (Logistics, Business Developer, Marketing, Call Center & CRM, Cash Allocator, Finance & Payments, Quality & Risk, Admin), a trend view, and a "Refresh Now" control, all running against a read-only replica of the production database.',
+        'A self-hosted internal dashboard built to replace a paid Tableau/Power BI license: the same kind of department dashboards, trend views, and refreshable snapshots, but with no per-user seat cost, so any number of people internally can get access.',
       challenge:
-        'The Streamlit tool worked, but as more departments came on board it needed to load instantly for everyone on ordinary shared hosting, without hammering the production database every time someone opened a page.',
+        'Tableau and Power BI charge per named user, which caps how many people in the company can actually have a login. I needed the same self-serve, always-on reporting experience — including something like Tableau\'s "extract" (a snapshot you refresh on demand instead of hitting the live database) — without that per-seat cost limiting who gets access.',
       solution:
-        'I built a Flask app with hand-written SQL per department, server-rendered pages, and ECharts for charts. Pages load from a cached snapshot — refreshed automatically each morning, with a manual "Refresh Now" for anyone who needs the latest numbers immediately — so the dashboard opens instantly instead of re-querying the database on every visit.',
+        'I built a Flask app with hand-written SQL per department, server-rendered pages, and ECharts for charts. Every page reads from a cached snapshot instead of querying live, and "Refresh Now" re-pulls only the recent window that could have actually changed — reusing everything older from the last refresh — so an update takes minutes instead of the 15-20+ it would take to recompute everything from scratch. Zero licensing cost means the whole company can get a login, not just a handful of paid seats.',
       impact: [
-        'Consolidated department-level reporting into a single, faster internal tool.',
-        'Cache-first design keeps every page fast without adding load to production.',
-        'Documented architecture for easy handoff.',
+        'Removed the per-user licensing ceiling — the org can add as many logins as it wants at zero extra cost.',
+        'Refresh-on-demand snapshot mirrors the workflow people already knew from Tableau extracts, so adoption needed no retraining.',
+        'Incremental refresh (only the recent window re-queried, older data reused) cut a full refresh from ~20 minutes to well under half that.',
       ],
-      images: [flaskOverview, flaskLogistics],
-      imagesNote: 'Illustrative mockups styled after the real UI, with placeholder data — not real production screenshots.',
+      images: [flaskOverview, flaskDeptView],
+      imagesNote: 'Illustrative mockups with fully generic labels and placeholder data — not real production screenshots.',
     },
     7: {
       title: 'beU Delivery — Marketing Website',
