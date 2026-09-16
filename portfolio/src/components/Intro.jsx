@@ -24,14 +24,16 @@ const Intro = () => {
         />
         <div>
           <h1>Muse Teshome Dejene</h1>
-          <p className="role">Product Manager &amp; Data Analyst</p>
+          <p className="role">Product Manager · Software Engineer · Data Analyst</p>
         </div>
       </div>
       <p className="meta">Addis Ababa, Ethiopia · Open to remote roles</p>
       <p className="bio">
-        I turn complex, multi-source data into actionable product and business
-        insights — dashboards, automated reporting pipelines, and full-stack
-        products, built end to end.
+        I work across the whole stack of a tech product — leading roadmaps
+        and cross-functional teams as a Product Manager, building the
+        websites and systems that ship as a Software Engineer, and turning
+        raw data into decisions as a Data Analyst. Wherever the problem
+        lives — strategy, code, or data — I can own it end to end.
       </p>
       <div className="social-row">
         <a href="https://www.linkedin.com/in/moses-teshome/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">

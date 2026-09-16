@@ -15,17 +15,19 @@ const About = () => (
   <section id="about" className="block">
     <div className="section-heading">About</div>
     <p>
-      I'm a Product Manager who came up through data analytics — which means
-      I don't just read dashboards, I know how they're built, what they
-      hide, and when to question them. At beU Delivery I built the
+      I take on whatever a tech product needs — managing the roadmap,
+      building the website or system, or doing the data analysis that
+      tells you whether it's working. At beU Delivery I built the
       analytics foundation the company runs on — a Tableau dashboard
       ecosystem and automated Python reporting pipelines used by dozens of
       daily users — and was promoted into Product Management there as a
-      result. I make product decisions grounded in data I trust because I
-      built the pipelines myself, and I work fluently across SQL, Python,
-      Tableau, Power BI, Metabase, and BigQuery, bringing that same
-      data-first thinking to full-stack product development and
-      stakeholder communication.
+      result. Outside of that I ship full-stack web and mobile products
+      solo, end to end: a nonprofit's website and companion app, a
+      point-of-sale-style system for a local business, internal dashboards
+      that replace paid software. I work fluently across SQL, Python,
+      Tableau, Power BI, Metabase, BigQuery, React, and Flutter — I'd
+      rather be the person who can pick up whichever piece is missing
+      than the person who only does one thing.
     </p>
     <div style={{ marginTop: 20 }}>
       {skillGroups.map(([cat, desc]) => (
