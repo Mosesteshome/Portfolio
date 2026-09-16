@@ -1,11 +1,17 @@
 import React from 'react';
+import profileImg from './assets/img/my-profile-img.jpg';
 
 const Intro = () => (
   <section id="hero" className="block intro">
-    <h1>Muse Teshome Dejene</h1>
-    <p className="role">Data Analyst, Software Engineer, Python &amp; SQL Developer</p>
+    <div className="intro-head">
+      <img src={profileImg} alt="Muse Teshome Dejene" className="avatar" />
+      <div>
+        <h1>Muse Teshome Dejene</h1>
+        <p className="role">Data Analyst &amp; Software Engineer</p>
+      </div>
+    </div>
     <p className="meta">Addis Ababa, Ethiopia · Open to remote roles</p>
-    <p>
+    <p className="bio">
       I turn complex, multi-source data into actionable product and business
       insights — dashboards, automated reporting pipelines, and full-stack
       products, built end to end.
