@@ -304,16 +304,26 @@ function PortfolioDetails() {
   };
 
   const project = projectDetails[id];
-  const [lightbox, setLightbox] = useState(null);
+  const [lightboxIndex, setLightboxIndex] = useState(null);
+  const imageCount = project ? project.images.length : 0;
+
+  const showNext = () => setLightboxIndex((i) => (i + 1) % imageCount);
+  const showPrev = () => setLightboxIndex((i) => (i - 1 + imageCount) % imageCount);
 
   useEffect(() => {
-    if (lightbox === null) return;
+    if (lightboxIndex === null) return;
     const onKey = (e) => {
-      if (e.key === 'Escape') setLightbox(null);
+      if (e.key === 'Escape') setLightboxIndex(null);
+      if (e.key === 'ArrowRight' && imageCount > 1) {
+        setLightboxIndex((i) => (i + 1) % imageCount);
+      }
+      if (e.key === 'ArrowLeft' && imageCount > 1) {
+        setLightboxIndex((i) => (i - 1 + imageCount) % imageCount);
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [lightbox]);
+  }, [lightboxIndex, imageCount]);
 
   if (!project) {
     return (
@@ -360,7 +370,7 @@ function PortfolioDetails() {
                     src={image}
                     alt={`${project.title} — screenshot ${index + 1}`}
                     loading={index === 0 ? 'eager' : 'lazy'}
-                    onClick={() => setLightbox(image)}
+                    onClick={() => setLightboxIndex(index)}
                   />
                 ))}
                 {project.imagesNote && <p className="images-note"><em>{project.imagesNote}</em></p>}
@@ -436,17 +446,50 @@ function PortfolioDetails() {
         © 2026 Muse Teshome. Built with React.
       </footer>
 
-      {lightbox && (
-        <div className="lightbox-overlay" onClick={() => setLightbox(null)}>
+      {lightboxIndex !== null && (
+        <div className="lightbox-overlay" onClick={() => setLightboxIndex(null)}>
           <button
             type="button"
             className="lightbox-close"
             aria-label="Close full-screen image"
-            onClick={() => setLightbox(null)}
+            onClick={() => setLightboxIndex(null)}
           >
             <i className="bi bi-x-lg"></i>
           </button>
-          <img src={lightbox} alt={`${project.title} — full screen`} onClick={(e) => e.stopPropagation()} />
+          {imageCount > 1 && (
+            <button
+              type="button"
+              className="lightbox-nav lightbox-prev"
+              aria-label="Previous image"
+              onClick={(e) => {
+                e.stopPropagation();
+                showPrev();
+              }}
+            >
+              <i className="bi bi-chevron-left"></i>
+            </button>
+          )}
+          <img
+            src={project.images[lightboxIndex]}
+            alt={`${project.title} — screenshot ${lightboxIndex + 1} of ${imageCount}`}
+            onClick={(e) => e.stopPropagation()}
+          />
+          {imageCount > 1 && (
+            <button
+              type="button"
+              className="lightbox-nav lightbox-next"
+              aria-label="Next image"
+              onClick={(e) => {
+                e.stopPropagation();
+                showNext();
+              }}
+            >
+              <i className="bi bi-chevron-right"></i>
+            </button>
+          )}
+          {imageCount > 1 && (
+            <div className="lightbox-counter">{lightboxIndex + 1} / {imageCount}</div>
+          )}
         </div>
       )}
     </div>
