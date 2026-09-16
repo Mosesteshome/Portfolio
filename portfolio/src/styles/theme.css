@@ -221,6 +221,13 @@ h1, h2, h3, h4 {
   border: 1px solid var(--border);
   box-shadow: var(--shadow);
   flex-shrink: 0;
+  cursor: zoom-in;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.intro-head .avatar:hover {
+  opacity: 0.9;
+  transform: scale(1.03);
 }
 
 .intro-head h1 {
