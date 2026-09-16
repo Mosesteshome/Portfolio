@@ -6,8 +6,22 @@ const Experience = () => (
 
     <div className="exp-item">
       <div className="exp-head">
+        <h3>Product Manager</h3>
+        <span className="exp-date">Jul 2026 – Present</span>
+      </div>
+      <p className="exp-org">beU Delivery — Addis Ababa</p>
+      <ul>
+        <li>Own product strategy across beU delivery's platforms, promoted into the role after building the company's core analytics infrastructure as a Data Analyst.</li>
+        <li>Make product decisions grounded in data I built and trust myself, bridging engineering, operations, and business teams instead of relying on secondhand dashboards.</li>
+        <li>Continue shipping dashboards and automation beyond the formal scope of the role when it makes reporting faster and clearer for the team.</li>
+        <li>Lead end-to-end execution from technical pipelines to executive-level roadmaps.</li>
+      </ul>
+    </div>
+
+    <div className="exp-item">
+      <div className="exp-head">
         <h3>Data Analyst</h3>
-        <span className="exp-date">Feb 2025 – Present</span>
+        <span className="exp-date">Feb 2025 – Jul 2026</span>
       </div>
       <p className="exp-org">beU Delivery — Addis Ababa</p>
       <ul>
@@ -61,6 +75,12 @@ const Experience = () => (
       <p>Tableau Fundamentals — Tableau eLearning</p>
     </div>
     <div className="cert-item">
+      <p>CCNA: Enterprise Networking, Security, and Automation — Cisco</p>
+    </div>
+    <div className="cert-item">
+      <p>Data Analysis with R Programming — Coursera</p>
+    </div>
+    <div className="cert-item">
       <p>Process Data from Dirty to Clean — Google &amp; Coursera</p>
     </div>
     <div className="cert-item">
@@ -83,6 +103,16 @@ const Experience = () => (
       <ul>
         <li>Lead structured reporting and documentation processes to support board decision-making and member accountability.</li>
         <li>Direct strategic fundraising and resource mobilization efforts for community projects.</li>
+      </ul>
+    </div>
+    <div className="exp-item">
+      <div className="exp-head">
+        <h3>Soft Skills Trainer</h3>
+        <span className="exp-date">Guest session</span>
+      </div>
+      <p className="exp-org">Addis Ababa University — in collaboration with YeBen Endowment Fund</p>
+      <ul>
+        <li>Delivered a soft-skills training session (communication, adaptability, emotional intelligence) to university students, in partnership with YeBen Endowment Fund.</li>
       </ul>
     </div>
 

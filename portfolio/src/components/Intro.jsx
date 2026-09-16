@@ -24,7 +24,7 @@ const Intro = () => {
         />
         <div>
           <h1>Muse Teshome Dejene</h1>
-          <p className="role">Data Analyst &amp; Software Engineer</p>
+          <p className="role">Product Manager &amp; Data Analyst</p>
         </div>
       </div>
       <p className="meta">Addis Ababa, Ethiopia · Open to remote roles</p>

@@ -15,14 +15,17 @@ const About = () => (
   <section id="about" className="block">
     <div className="section-heading">About</div>
     <p>
-      I am a data analyst and software engineer with 3+ years of experience
-      turning complex, multi-source data into actionable product and
-      business insights. At beU Delivery I built self-hosted and Tableau
-      dashboards used by dozens of daily users and automated Python
-      reporting pipelines that save hours of manual work per department each
-      week. I work fluently across SQL, Python, Tableau, Power BI,
-      Metabase, and BigQuery, and bring the same data-first thinking to
-      full-stack product development and stakeholder communication.
+      I'm a Product Manager who came up through data analytics — which means
+      I don't just read dashboards, I know how they're built, what they
+      hide, and when to question them. At beU Delivery I built the
+      analytics foundation the company runs on — a Tableau dashboard
+      ecosystem and automated Python reporting pipelines used by dozens of
+      daily users — and was promoted into Product Management there as a
+      result. I make product decisions grounded in data I trust because I
+      built the pipelines myself, and I work fluently across SQL, Python,
+      Tableau, Power BI, Metabase, and BigQuery, bringing that same
+      data-first thinking to full-stack product development and
+      stakeholder communication.
     </p>
     <div style={{ marginTop: 20 }}>
       {skillGroups.map(([cat, desc]) => (
