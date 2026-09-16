@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 const getInitialTheme = () => {
   try {
@@ -11,8 +11,17 @@ const getInitialTheme = () => {
     : 'light';
 };
 
+const navItems = [
+  { hash: 'about', label: 'About' },
+  { hash: 'resume', label: 'Experience' },
+  { hash: 'portfolio', label: 'Projects' },
+  { hash: 'contact', label: 'Contact' },
+];
+
 const Nav = () => {
   const [theme, setTheme] = useState(getInitialTheme);
+  const location = useLocation();
+  const isHome = location.pathname === '/';
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -28,10 +37,13 @@ const Nav = () => {
       <header className="site-header">
         <Link to="/" className="brand">Muse Teshome</Link>
         <nav className="site-nav">
-          <a href="#about">About</a>
-          <a href="#resume">Experience</a>
-          <a href="#portfolio">Projects</a>
-          <a href="#contact">Contact</a>
+          {navItems.map((item) =>
+            isHome ? (
+              <a key={item.hash} href={`#${item.hash}`}>{item.label}</a>
+            ) : (
+              <Link key={item.hash} to={`/#${item.hash}`}>{item.label}</Link>
+            )
+          )}
           <button
             type="button"
             className="theme-toggle"

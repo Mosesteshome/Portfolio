@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import '../styles/theme.css';
+import Nav from './Nav';
 import RHISN1 from './assets/img/portfolio/RHISNproject/1.png';
 import RHISN2 from './assets/img/portfolio/RHISNproject/2.png';
 import RHISN3 from './assets/img/portfolio/RHISNproject/3.png';
@@ -328,11 +329,7 @@ function PortfolioDetails() {
   if (!project) {
     return (
       <div className="wrap">
-        <div className="nav-outer">
-          <header className="site-header">
-            <Link to="/" className="brand">Muse Teshome</Link>
-          </header>
-        </div>
+        <Nav />
         <main className="page">
           <div className="details-col">
             <p>The project you are looking for does not exist.</p>
@@ -345,11 +342,7 @@ function PortfolioDetails() {
 
   return (
     <div className="wrap">
-      <div className="nav-outer">
-        <header className="site-header">
-          <Link to="/" className="brand">Muse Teshome</Link>
-        </header>
-      </div>
+      <Nav />
       <main className="page">
         <div className="details-top">
           <Link to="/#portfolio" className="details-back">&larr; Back to all projects</Link>
