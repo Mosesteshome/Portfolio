@@ -1,7 +1,6 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
-import './assets/styles/main.css';
-import my_profile_img from './assets/img/my-profile-img.jpg';
+import '../styles/theme.css';
 import RHISN1 from './assets/img/portfolio/RHISNproject/1.png';
 import RHISN2 from './assets/img/portfolio/RHISNproject/2.png';
 import RHISN3 from './assets/img/portfolio/RHISNproject/3.png';
@@ -302,160 +301,117 @@ function PortfolioDetails() {
       ],
       images: [gametracker1, gametracker2, gametracker3],
     },
-    // Add more project details as needed
   };
 
   const project = projectDetails[id];
 
   if (!project) {
     return (
-      <div className="portfolio-details-page">
-        <header id="header" className="header dark-background d-flex flex-column">
-          <i className="header-toggle d-xl-none bi bi-list"></i>
-          <div className="profile-img">
-            <img src={my_profile_img} alt="Muse Teshome Dejene" className="img-fluid rounded-circle" />
-          </div>
-          <div className="logo d-flex align-items-center justify-content-center">
-            <h1 className="sitename">Muse Teshome</h1>
-          </div>
-          {/* <div className="social-links text-center">
-            <a href="#" className="twitter"><i className="bi bi-twitter"></i></a>
-            <a href="#" className="facebook"><i className="bi bi-facebook"></i></a>
-            <a href="#" className="instagram"><i className="bi bi-instagram"></i></a>
-            <a href="#" className="google-plus"><i className="bi bi-skype"></i></a>
-            <a href="#" className="linkedin"><i className="bi bi-linkedin"></i></a>
-          </div> */}
-          <nav id="navmenu" className="navmenu">
-            <ul>
-              <li><Link to="/" className="active"><i className="bi bi-house navicon"></i> Home</Link></li>
-              <li><Link to="/#about"><i className="bi bi-person navicon"></i> About</Link></li>
-              <li><Link to="/#resume"><i className="bi bi-file-earmark-text navicon"></i> Resume</Link></li>
-              <li><Link to="/#portfolio"><i className="bi bi-images navicon"></i> Portfolio</Link></li>
-              <li><Link to="/#services"><i className="bi bi-hdd-stack navicon"></i> Services</Link></li>
-              <li><Link to="/#contact"><i className="bi bi-envelope navicon"></i> Contact</Link></li>
-            </ul>
-          </nav>
+      <div className="wrap">
+        <header className="site-header">
+          <Link to="/" className="brand">Muse Teshome</Link>
         </header>
-        <main className="main">
-          <div className="page-title dark-background">
-            <h1>Project Not Found</h1>
-          </div>
-          <section id="portfolio-details" className="portfolio-details section">
-            <div className="container" data-aos="fade-up" data-aos-delay="100">
-              <p>The project you are looking for does not exist.</p>
-            </div>
-          </section>
+        <main className="page">
+          <p>The project you are looking for does not exist.</p>
+          <Link to="/" className="details-back">&larr; Back to all projects</Link>
         </main>
-        <footer id="footer" className="footer position-relative light-background">
-          {/* ...existing code... */}
-        </footer>
       </div>
     );
   }
 
   return (
-    <div className="portfolio-details-page">
-      <header id="header" className="header dark-background d-flex flex-column">
-        <i className="header-toggle d-xl-none bi bi-list"></i>
-        <div className="profile-img">
-          <img src={my_profile_img} alt="Muse Teshome Dejene" className="img-fluid rounded-circle" />
-        </div>
-        <div className="logo d-flex align-items-center justify-content-center">
-          <h1 className="sitename">Muse Teshome</h1>
-        </div>
-        {/* <div className="social-links text-center">
-          <a href="#" className="twitter"><i className="bi bi-twitter"></i></a>
-          <a href="#" className="facebook"><i className="bi bi-facebook"></i></a>
-          <a href="#" className="instagram"><i className="bi bi-instagram"></i></a>
-          <a href="#" className="google-plus"><i className="bi bi-skype"></i></a>
-          <a href="#" className="linkedin"><i className="bi bi-linkedin"></i></a>
-        </div> */}
-        <nav id="navmenu" className="navmenu">
-          <ul>
-            <li><Link to="/" className="active"><i className="bi bi-house navicon"></i> Home</Link></li>
-            <li><Link to="/#about"><i className="bi bi-person navicon"></i> About</Link></li>
-            <li><Link to="/#resume"><i className="bi bi-file-earmark-text navicon"></i> Resume</Link></li>
-            <li><Link to="/#portfolio"><i className="bi bi-images navicon"></i> Portfolio</Link></li>
-            <li><Link to="/#services"><i className="bi bi-hdd-stack navicon"></i> Services</Link></li>
-            <li><Link to="/#contact"><i className="bi bi-envelope navicon"></i> Contact</Link></li>
-          </ul>
-        </nav>
+    <div className="wrap">
+      <header className="site-header">
+        <Link to="/" className="brand">Muse Teshome</Link>
       </header>
-      <main className="main">
-        <div className="page-title dark-background">
+      <main className="page">
+        <Link to="/#portfolio" className="details-back">&larr; Back to all projects</Link>
+
+        <div className="details-header">
           <h1>{project.title}</h1>
+          <div className="details-meta">{project.category}{project.timeframe ? ` · ${project.timeframe}` : ''}</div>
         </div>
-        <section id="portfolio-details" className="portfolio-details section">
-          <div className="container" data-aos="fade-up" data-aos-delay="100">
-            <div className="row gy-4">
-              {project.images.length > 0 && (
-                <div className="col-lg-8">
-                  <div className="portfolio-details-slider">
-                    {project.images.map((image, index) => (
-                      <img key={index} src={image} alt={`${project.title} — screenshot ${index + 1}`} className="img-fluid" loading={index === 0 ? 'eager' : 'lazy'} />
-                    ))}
-                  </div>
-                  {project.imagesNote && <p className="images-note"><em>{project.imagesNote}</em></p>}
-                </div>
-              )}
-              <div className={project.images.length > 0 ? 'col-lg-4' : 'col-lg-8 mx-auto'}>
-                <div className="portfolio-info" data-aos="fade-up" data-aos-delay="200">
-                  <h3>Project Information</h3>
-                  <ul>
-                    <li><strong>Category</strong>: {project.category}</li>
-                    {project.role && <li><strong>Role</strong>: {project.role}</li>}
-                    {project.timeframe && <li><strong>Timeframe</strong>: {project.timeframe}</li>}
-                    {project.tools && <li><strong>Tools</strong>: {project.tools.join(', ')}</li>}
-                    {project.url && (
-                      <li>
-                        <strong>Live Site</strong>:{' '}
-                        <a href={project.url} target="_blank" rel="noopener noreferrer">
-                          Visit <i className="bi bi-box-arrow-up-right"></i>
-                        </a>
-                      </li>
-                    )}
-                  </ul>
-                </div>
-                <div className="portfolio-description" data-aos="fade-up" data-aos-delay="300">
-                  <h2>{project.title}</h2>
-                  <p>{project.overview}</p>
-                  {project.challenge && (
-                    <>
-                      <h4>The Challenge</h4>
-                      <p>{project.challenge}</p>
-                    </>
-                  )}
-                  {project.solution && (
-                    <>
-                      <h4>What I Built</h4>
-                      <p>{project.solution}</p>
-                    </>
-                  )}
-                  {project.impact && (
-                    <>
-                      <h4>Impact</h4>
-                      <ul>
-                        {project.impact.map((point, i) => (
-                          <li key={i}>{point}</li>
-                        ))}
-                      </ul>
-                    </>
-                  )}
-                </div>
-              </div>
-            </div>
+
+        {project.images.length > 0 && (
+          <div className="details-gallery">
+            {project.images.map((image, index) => (
+              <img
+                key={index}
+                src={image}
+                alt={`${project.title} — screenshot ${index + 1}`}
+                loading={index === 0 ? 'eager' : 'lazy'}
+              />
+            ))}
+            {project.imagesNote && <p className="images-note"><em>{project.imagesNote}</em></p>}
           </div>
-        </section>
+        )}
+
+        <dl className="details-info-grid">
+          <div>
+            <dt>Category</dt>
+            <dd>{project.category}</dd>
+          </div>
+          {project.role && (
+            <div>
+              <dt>Role</dt>
+              <dd>{project.role}</dd>
+            </div>
+          )}
+          {project.timeframe && (
+            <div>
+              <dt>Timeframe</dt>
+              <dd>{project.timeframe}</dd>
+            </div>
+          )}
+          {project.tools && (
+            <div>
+              <dt>Tools</dt>
+              <dd>{project.tools.join(', ')}</dd>
+            </div>
+          )}
+          {project.url && (
+            <div>
+              <dt>Live Site</dt>
+              <dd>
+                <a href={project.url} target="_blank" rel="noopener noreferrer">
+                  Visit <i className="bi bi-box-arrow-up-right"></i>
+                </a>
+              </dd>
+            </div>
+          )}
+        </dl>
+
+        <div className="details-body">
+          <p>{project.overview}</p>
+          {project.challenge && (
+            <>
+              <h4>The Challenge</h4>
+              <p>{project.challenge}</p>
+            </>
+          )}
+          {project.solution && (
+            <>
+              <h4>What I Built</h4>
+              <p>{project.solution}</p>
+            </>
+          )}
+          {project.impact && (
+            <>
+              <h4>Impact</h4>
+              <ul>
+                {project.impact.map((point, i) => (
+                  <li key={i}>{point}</li>
+                ))}
+              </ul>
+            </>
+          )}
+        </div>
       </main>
-      <footer id="footer" className="footer position-relative light-background">
-        {/* ...existing code... */}
+      <footer className="site-footer">
+        © 2026 Muse Teshome. Built with React.
       </footer>
     </div>
   );
 }
 
 export default PortfolioDetails;
-
-
-
-
