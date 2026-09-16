@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import '../styles/theme.css';
 import RHISN1 from './assets/img/portfolio/RHISNproject/1.png';
@@ -304,13 +304,25 @@ function PortfolioDetails() {
   };
 
   const project = projectDetails[id];
+  const [lightbox, setLightbox] = useState(null);
+
+  useEffect(() => {
+    if (lightbox === null) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setLightbox(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lightbox]);
 
   if (!project) {
     return (
       <div className="wrap">
-        <header className="site-header">
-          <Link to="/" className="brand">Muse Teshome</Link>
-        </header>
+        <div className="nav-outer">
+          <header className="site-header">
+            <Link to="/" className="brand">Muse Teshome</Link>
+          </header>
+        </div>
         <main className="page">
           <div className="details-col">
             <p>The project you are looking for does not exist.</p>
@@ -323,97 +335,120 @@ function PortfolioDetails() {
 
   return (
     <div className="wrap">
-      <header className="site-header">
-        <Link to="/" className="brand">Muse Teshome</Link>
-      </header>
+      <div className="nav-outer">
+        <header className="site-header">
+          <Link to="/" className="brand">Muse Teshome</Link>
+        </header>
+      </div>
       <main className="page">
-        <div className="details-col">
-        <Link to="/#portfolio" className="details-back">&larr; Back to all projects</Link>
+        <div className="details-top">
+          <Link to="/#portfolio" className="details-back">&larr; Back to all projects</Link>
 
-        <div className="details-header">
-          <h1>{project.title}</h1>
-          <div className="details-meta">{project.category}{project.timeframe ? ` · ${project.timeframe}` : ''}</div>
+          <div className="details-header">
+            <h1>{project.title}</h1>
+            <div className="details-meta">{project.category}{project.timeframe ? ` · ${project.timeframe}` : ''}</div>
+          </div>
         </div>
 
-        {project.images.length > 0 && (
-          <div className="details-gallery">
-            {project.images.map((image, index) => (
-              <img
-                key={index}
-                src={image}
-                alt={`${project.title} — screenshot ${index + 1}`}
-                loading={index === 0 ? 'eager' : 'lazy'}
-              />
-            ))}
-            {project.imagesNote && <p className="images-note"><em>{project.imagesNote}</em></p>}
-          </div>
-        )}
-
-        <dl className="details-info-grid">
-          <div>
-            <dt>Category</dt>
-            <dd>{project.category}</dd>
-          </div>
-          {project.role && (
-            <div>
-              <dt>Role</dt>
-              <dd>{project.role}</dd>
-            </div>
-          )}
-          {project.timeframe && (
-            <div>
-              <dt>Timeframe</dt>
-              <dd>{project.timeframe}</dd>
-            </div>
-          )}
-          {project.tools && (
-            <div>
-              <dt>Tools</dt>
-              <dd>{project.tools.join(', ')}</dd>
-            </div>
-          )}
-          {project.url && (
-            <div>
-              <dt>Live Site</dt>
-              <dd>
-                <a href={project.url} target="_blank" rel="noopener noreferrer">
-                  Visit <i className="bi bi-box-arrow-up-right"></i>
-                </a>
-              </dd>
-            </div>
-          )}
-        </dl>
-
-        <div className="details-body">
-          <p>{project.overview}</p>
-          {project.challenge && (
-            <>
-              <h4>The Challenge</h4>
-              <p>{project.challenge}</p>
-            </>
-          )}
-          {project.solution && (
-            <>
-              <h4>What I Built</h4>
-              <p>{project.solution}</p>
-            </>
-          )}
-          {project.impact && (
-            <>
-              <h4>Impact</h4>
-              <ul>
-                {project.impact.map((point, i) => (
-                  <li key={i}>{point}</li>
+        <div className="details-layout">
+          <div className="details-gallery-col">
+            {project.images.length > 0 && (
+              <div className="details-gallery">
+                {project.images.map((image, index) => (
+                  <img
+                    key={index}
+                    src={image}
+                    alt={`${project.title} — screenshot ${index + 1}`}
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    onClick={() => setLightbox(image)}
+                  />
                 ))}
-              </ul>
-            </>
-          )}
-        </div>
+                {project.imagesNote && <p className="images-note"><em>{project.imagesNote}</em></p>}
+              </div>
+            )}
+          </div>
+
+          <div className="details-text-col">
+            <dl className="details-info-grid">
+              <div>
+                <dt>Category</dt>
+                <dd>{project.category}</dd>
+              </div>
+              {project.role && (
+                <div>
+                  <dt>Role</dt>
+                  <dd>{project.role}</dd>
+                </div>
+              )}
+              {project.timeframe && (
+                <div>
+                  <dt>Timeframe</dt>
+                  <dd>{project.timeframe}</dd>
+                </div>
+              )}
+              {project.tools && (
+                <div>
+                  <dt>Tools</dt>
+                  <dd>{project.tools.join(', ')}</dd>
+                </div>
+              )}
+              {project.url && (
+                <div>
+                  <dt>Live Site</dt>
+                  <dd>
+                    <a href={project.url} target="_blank" rel="noopener noreferrer">
+                      Visit <i className="bi bi-box-arrow-up-right"></i>
+                    </a>
+                  </dd>
+                </div>
+              )}
+            </dl>
+
+            <div className="details-body">
+              <p>{project.overview}</p>
+              {project.challenge && (
+                <>
+                  <h4>The Challenge</h4>
+                  <p>{project.challenge}</p>
+                </>
+              )}
+              {project.solution && (
+                <>
+                  <h4>What I Built</h4>
+                  <p>{project.solution}</p>
+                </>
+              )}
+              {project.impact && (
+                <>
+                  <h4>Impact</h4>
+                  <ul>
+                    {project.impact.map((point, i) => (
+                      <li key={i}>{point}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </div>
+          </div>
         </div>
       </main>
       <footer className="site-footer">
         © 2026 Muse Teshome. Built with React.
       </footer>
+
+      {lightbox && (
+        <div className="lightbox-overlay" onClick={() => setLightbox(null)}>
+          <button
+            type="button"
+            className="lightbox-close"
+            aria-label="Close full-screen image"
+            onClick={() => setLightbox(null)}
+          >
+            <i className="bi bi-x-lg"></i>
+          </button>
+          <img src={lightbox} alt={`${project.title} — full screen`} onClick={(e) => e.stopPropagation()} />
+        </div>
+      )}
     </div>
   );
 }
