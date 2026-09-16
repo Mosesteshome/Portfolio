@@ -312,8 +312,10 @@ function PortfolioDetails() {
           <Link to="/" className="brand">Muse Teshome</Link>
         </header>
         <main className="page">
-          <p>The project you are looking for does not exist.</p>
-          <Link to="/" className="details-back">&larr; Back to all projects</Link>
+          <div className="details-col">
+            <p>The project you are looking for does not exist.</p>
+            <Link to="/" className="details-back">&larr; Back to all projects</Link>
+          </div>
         </main>
       </div>
     );
@@ -325,6 +327,7 @@ function PortfolioDetails() {
         <Link to="/" className="brand">Muse Teshome</Link>
       </header>
       <main className="page">
+        <div className="details-col">
         <Link to="/#portfolio" className="details-back">&larr; Back to all projects</Link>
 
         <div className="details-header">
@@ -405,6 +408,7 @@ function PortfolioDetails() {
               </ul>
             </>
           )}
+        </div>
         </div>
       </main>
       <footer className="site-footer">

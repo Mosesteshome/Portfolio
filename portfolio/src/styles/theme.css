@@ -12,7 +12,8 @@
   --tag-border: #e6e6e9;
   --link-hover: #000000;
   --shadow: 0 1px 2px rgba(20, 20, 25, 0.04), 0 8px 24px -12px rgba(20, 20, 25, 0.08);
-  --max-width: 680px;
+  --max-width: 1100px;
+  --nav-width: 640px;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 }
@@ -44,6 +45,8 @@ html {
 body {
   margin: 0;
   background: var(--bg);
+  background-image: radial-gradient(900px 500px at 50% -8%, var(--accent-soft), transparent 65%);
+  background-repeat: no-repeat;
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 16px;
@@ -68,6 +71,12 @@ img {
   padding: 0 24px;
 }
 
+@media (min-width: 960px) {
+  .wrap {
+    padding: 0 48px;
+  }
+}
+
 /* ---- Nav ---- */
 .nav-outer {
   position: sticky;
@@ -82,6 +91,8 @@ img {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  max-width: var(--nav-width);
+  margin: 0 auto;
   background: var(--bg-elevated);
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -139,6 +150,39 @@ img {
 
 main.page {
   padding-bottom: 64px;
+}
+
+.layout {
+  display: block;
+}
+
+.intro-col {
+  max-width: var(--nav-width);
+  margin: 0 auto;
+}
+
+.content-col {
+  max-width: var(--nav-width);
+  margin: 0 auto;
+}
+
+@media (min-width: 960px) {
+  .layout {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: 72px;
+    align-items: start;
+  }
+  .intro-col {
+    max-width: none;
+    margin: 0;
+    position: sticky;
+    top: 108px;
+  }
+  .content-col {
+    max-width: none;
+    margin: 0;
+  }
 }
 
 section.block {
@@ -534,6 +578,11 @@ form.contact-form {
 }
 
 /* Portfolio details page */
+.details-col {
+  max-width: var(--nav-width);
+  margin: 0 auto;
+}
+
 .details-back {
   display: inline-flex;
   align-items: center;

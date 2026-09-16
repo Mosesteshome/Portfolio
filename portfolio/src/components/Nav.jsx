@@ -28,10 +28,10 @@ const Nav = () => {
       <header className="site-header">
         <Link to="/" className="brand">Muse Teshome</Link>
         <nav className="site-nav">
-          <a href="/#about">About</a>
-          <a href="/#resume">Experience</a>
-          <a href="/#portfolio">Projects</a>
-          <a href="/#contact">Contact</a>
+          <a href="#about">About</a>
+          <a href="#resume">Experience</a>
+          <a href="#portfolio">Projects</a>
+          <a href="#contact">Contact</a>
           <button
             type="button"
             className="theme-toggle"
