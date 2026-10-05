@@ -1,25 +1,35 @@
 import React, { useRef, useState } from 'react';
-import emailjs from '@emailjs/browser';
+
+// FormSubmit (formsubmit.co) relays the form to this inbox — no account or key.
+const FORM_ENDPOINT = 'https://formsubmit.co/ajax/mosesteshomework@gmail.com';
 
 const Contact = () => {
   const form = useRef(null);
   const [status, setStatus] = useState(null);
 
-  const sendEmail = (e) => {
+  const sendEmail = async (e) => {
     e.preventDefault();
+    setStatus('sending');
 
-    emailjs
-      .sendForm('service_zdvc0lj', 'template_p5ll57u', form.current, 'z2plQ7sdZ1xzUTGpN')
-      .then(
-        () => {
-          setStatus('ok');
-          form.current.reset();
-        },
-        (error) => {
-          setStatus('err');
-          console.log(error.text);
-        }
-      );
+    const data = new FormData(form.current);
+    data.append('_subject', `Portfolio: ${data.get('subject')}`);
+    data.append('_template', 'table');
+    data.append('_captcha', 'false');
+
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: data,
+      });
+      const json = await res.json();
+      if (String(json.success) !== 'true') throw new Error(json.message);
+      setStatus('ok');
+      form.current.reset();
+    } catch (error) {
+      setStatus('err');
+      console.log(error.message);
+    }
   };
 
   return (
@@ -38,6 +48,8 @@ const Contact = () => {
       <form ref={form} onSubmit={sendEmail} className="contact-form">
         {status === 'ok' && <div className="form-status ok">Message sent successfully.</div>}
         {status === 'err' && <div className="form-status err">Failed to send. Please try again.</div>}
+        {/* Honeypot: hidden from people, filled in by spam bots */}
+        <input type="text" name="_honey" style={{ display: 'none' }} tabIndex="-1" autoComplete="off" />
         <div>
           <label htmlFor="name-field">Name</label>
           <input type="text" name="name" id="name-field" required />
@@ -54,7 +66,9 @@ const Contact = () => {
           <label htmlFor="message-field">Message</label>
           <textarea name="message" id="message-field" rows="4" required></textarea>
         </div>
-        <button type="submit">Send Message</button>
+        <button type="submit" disabled={status === 'sending'}>
+          {status === 'sending' ? 'Sending…' : 'Send Message'}
+        </button>
       </form>
     </section>
   );
