@@ -5,7 +5,7 @@ import { useEffect } from 'react';
 
 function App() {
   useEffect(() => {
-    document.title = "Muse Teshome Dejene — Product Manager, Software Engineer & Data Analyst";
+    document.title = "Muse Teshome Dejene — Product Manager";
   }, []);
 
   return (

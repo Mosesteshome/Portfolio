@@ -7,41 +7,45 @@ const Experience = () => (
     <div className="exp-item">
       <div className="exp-head">
         <h3>Product Manager</h3>
-        <span className="exp-date">Jul 2026 – Present</span>
+        <span className="exp-date">May 2026 – Present</span>
       </div>
       <p className="exp-org">beU Delivery — Addis Ababa</p>
+      <p className="exp-summary">
+        Lead product for a food, grocery and courier delivery platform with <strong>500,000+ app downloads</strong>, across the customer app, rider app, restaurant tools and admin platform. Delivered <strong>120+ features, releases and fixes in 7 months</strong>.
+      </p>
       <ul>
-        <li>Own product strategy across beU delivery's platforms, promoted into the role after building the company's core analytics infrastructure as a Data Analyst.</li>
-        <li>Make product decisions grounded in data I built and trust myself, bridging engineering, operations, and business teams instead of relying on secondhand dashboards.</li>
-        <li>Continue shipping dashboards and automation beyond the formal scope of the role when it makes reporting faster and clearer for the team.</li>
-        <li>Lead end-to-end execution from technical pipelines to executive-level roadmaps.</li>
+        <li>Shipped <strong>beU 3.0</strong>, a full rebuild of the customer app for iOS and Android, then <strong>beU 3.1</strong> with a new courier service.</li>
+        <li>Led payment integrations with Ethiopia's largest providers: <strong>Telebirr</strong> and <strong>CBE</strong> mini apps, Chapa, ArifPay, StarPay and M-Pesa.</li>
+        <li>Ran a <strong>platform-wide driver survey</strong> and field interviews to understand riders' day-to-day reality, shaping the rider app redesign.</li>
+        <li>Owned release quality with a <strong>6,700+ check go-live test pack</strong>, mobile test cases and Playwright automation.</li>
+        <li>Built the in-house <strong>operations dashboard</strong> covering 8 departments and finance, replacing paid BI licences.</li>
       </ul>
     </div>
 
     <div className="exp-item">
       <div className="exp-head">
         <h3>Data Analyst</h3>
-        <span className="exp-date">Feb 2025 – Jul 2026</span>
+        <span className="exp-date">Feb 2026 – Apr 2026</span>
       </div>
       <p className="exp-org">beU Delivery — Addis Ababa</p>
       <ul>
-        <li>Architected a cross-departmental Tableau dashboard ecosystem delivering near-real-time insights to 32+ users across all business units, enabling daily product and operational decisions.</li>
-        <li>Engineered automated reporting pipelines using Python and Streamlit, eliminating 5+ hours of manual work per department per week and providing 24/7 access to live data.</li>
-        <li>Designed and deployed 9+ scalable analytics solutions covering logistics (driver tracking, risk zones), payments (refund detection), and business development (cancellation intelligence).</li>
-        <li>Wrote and optimized SQL queries to extract, clean, and transform large transactional datasets — directly informing KPI tracking and business development strategy.</li>
+        <li>Promoted from Junior Data Analyst after 13 months, based on measurable impact on business operations.</li>
         <li>Led end-to-end Tableau adoption cycle: feasibility assessment, stakeholder alignment, license procurement, and self-serve analytics rollout.</li>
+        <li>Maintained executive and operational KPI dashboards and delivered monthly business performance reports to department heads.</li>
       </ul>
     </div>
 
     <div className="exp-item">
       <div className="exp-head">
-        <h3>Python Code Reviewer &amp; AI Trainer (Contractor)</h3>
-        <span className="exp-date">Dec 2024 – Jan 2025</span>
+        <h3>Junior Data Analyst</h3>
+        <span className="exp-date">Jan 2025 – Jan 2026</span>
       </div>
-      <p className="exp-org">Meta AI</p>
+      <p className="exp-org">beU Delivery — Addis Ababa</p>
       <ul>
-        <li>Reviewed and debugged Python code samples to identify errors, improve code quality, and contribute to training data for large language model development.</li>
-        <li>Applied strong Python knowledge to evaluate code correctness, logic, and best practices, ensuring high-quality labeled data for AI model improvement.</li>
+        <li>Architected a cross-departmental Tableau dashboard ecosystem delivering near-real-time insights to 32+ users across all business units, enabling daily product and operational decisions.</li>
+        <li>Engineered automated reporting pipelines using Python and Streamlit, eliminating 5+ hours of manual work per department per week and providing 24/7 access to live data.</li>
+        <li>Designed and deployed 9+ analytics solutions across logistics, payments and business development.</li>
+        <li>Wrote and optimized SQL queries to extract, clean, and transform large transactional datasets — directly informing KPI tracking and business development strategy.</li>
       </ul>
     </div>
 
@@ -50,7 +54,7 @@ const Experience = () => (
         <h3>Data Analyst</h3>
         <span className="exp-date">Feb 2023 – Jan 2025</span>
       </div>
-      <p className="exp-org">Zerihun Association — Addis Ababa</p>
+      <p className="exp-org">Zerihun Associates LLC — Addis Ababa</p>
       <ul>
         <li>Collected, cleaned, and analyzed data from digital surveys, CRM-equivalent systems, and field reports for large-scale workforce readiness programs serving NGO clients.</li>
         <li>Wrote MySQL and Python (Pandas) scripts to reconcile and transform large structured and open-text datasets, ensuring high data integrity across projects.</li>

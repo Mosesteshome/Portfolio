@@ -38,7 +38,7 @@ function PortfolioDetails() {
     1: {
       title: 'Workforce Readiness Survey Dashboard',
       category: 'Power BI · M&E Analytics',
-      role: 'Data Analyst — Zerihun Association',
+      role: 'Data Analyst — Zerihun Associates LLC',
       timeframe: '2023 – 2025',
       tools: ['Power BI', 'SurveyCTO', 'Python (Pandas)', 'Stata', 'SQL'],
       overview:
@@ -59,11 +59,11 @@ function PortfolioDetails() {
       category: 'Python · SQL · Streamlit',
       role: 'Data Analyst — beU Delivery',
       timeframe: '2025 – 2026',
-      tools: ['Python', 'Streamlit', 'SQL (read replica)'],
+      tools: ['Python', 'Streamlit', 'SQL'],
       overview:
-        'A broad, self-serve Streamlit reporting tool — 60+ parameterized report views spanning order cancellations, driver availability and ratings, delivery-timing SLAs, CRM/call-center activity, and payments across multiple channels (Telebirr, cards, mobile money, POS) — part of the analytics foundation now used by 32+ people daily at beU Delivery.',
+        'A broad, self-serve Streamlit reporting tool — 60+ parameterized report views covering operations, logistics, customer support and payments — part of the analytics foundation now used by 32+ people daily at beU Delivery.',
       challenge:
-        'Every department kept asking one-off questions against the same production data — a specific order’s timeline, a driver’s availability gap, a campaign’s signups, a payment channel’s cancellation rate — and each one used to mean a new manual SQL query.',
+        'Every department kept asking one-off data questions — an order’s timeline, a team’s weekly numbers, a campaign’s results — and each one used to mean a new manual SQL query.',
       solution:
         'I built a shared Python query layer (one function per report) and a single Streamlit front end where a user picks a report from a dropdown, sets filters (date range, IDs, campaign code), and gets back a table plus a CSV download — no SQL required, and only the data each question actually needs is fetched.',
       impact: [
@@ -77,19 +77,20 @@ function PortfolioDetails() {
     6: {
       title: 'beU Ops Dashboard (Flask)',
       category: 'Python · Flask · SQL · ECharts',
-      role: 'Data Analyst — beU Delivery',
+      role: 'Product Manager & builder — beU Delivery',
       timeframe: '2026',
-      tools: ['Flask 3', 'SQLAlchemy / PyMySQL', 'Jinja', 'ECharts', 'cPanel / Passenger WSGI'],
+      tools: ['Flask 3', 'SQLAlchemy / PyMySQL', 'Jinja', 'ECharts', 'Role-based access'],
       overview:
-        'A self-hosted internal dashboard built to replace a paid Tableau/Power BI license: the same kind of department dashboards, trend views, and refreshable snapshots, but with no per-user seat cost, so any number of people internally can get access.',
+        'The company’s in-house operations platform: one login-based web app that gives every team its own dashboards, KPI targets and reports. It replaced paid Tableau/Power BI licences, so any number of people can have access at no per-seat cost.',
       challenge:
-        'Tableau and Power BI charge per named user, which caps how many people in the company can actually have a login. I needed the same self-serve, always-on reporting experience — including something like Tableau\'s "extract" (a snapshot you refresh on demand instead of hitting the live database) — without that per-seat cost limiting who gets access.',
+        'Tableau and Power BI charge per named user, which capped how many people could see the numbers. Each team also needed its own views, targets and tools, plus something like Tableau’s “extract”: a snapshot refreshed on demand instead of hitting the live database.',
       solution:
-        'I built a Flask app with hand-written SQL per department, server-rendered pages, and ECharts for charts. Every page reads from a cached snapshot instead of querying live, and "Refresh Now" re-pulls only the recent window that could have actually changed — reusing everything older from the last refresh — so an update takes minutes instead of the 15-20+ it would take to recompute everything from scratch. Zero licensing cost means the whole company can get a login, not just a handful of paid seats.',
+        'I built a Flask app with hand-written SQL per department, server-rendered pages and ECharts charts. It covers 8 department views (overview, business development, sales agents, call center, logistics, marketing, quality and general) with KPI targets and trends. A finance suite handles daily finance, payments, restaurant settlements, reconciliation and a cashbook. Further tools cover cancellation-reasons analysis, a marketing budget tracker, an account-activity watchlist and an automated shift scheduler that builds 5-week staff rotas from fixed rules. Admins manage users, roles, sessions, targets and report logs. Every page reads from a cached snapshot, and “Refresh Now” re-pulls only the recent window that could have changed.',
       impact: [
-        'Removed the per-user licensing ceiling — the org can add as many logins as it wants at zero extra cost.',
-        'Refresh-on-demand snapshot mirrors the workflow people already knew from Tableau extracts, so adoption needed no retraining.',
-        'Incremental refresh (only the recent window re-queried, older data reused) cut a full refresh from ~20 minutes to well under half that.',
+        'Removed the per-user licensing ceiling: the company can add as many logins as it wants at no extra cost.',
+        '8 department views, a 5-part finance suite and 4 operations tools in one platform, with role-based access for every team.',
+        'Automated shift scheduling replaced manual rota planning for the operations team.',
+        'Incremental refresh cut a full update from ~20 minutes to well under half that.',
       ],
       images: [flaskOverview, flaskDeptView],
       imagesNote: 'Illustrative mockups with fully generic labels and placeholder data — not real production screenshots.',
@@ -102,15 +103,15 @@ function PortfolioDetails() {
       tools: ['Next.js (App Router, static export)', 'TypeScript', 'Tailwind CSS v4', 'npm workspaces'],
       url: 'https://beudelivery.com',
       overview:
-        'The live public marketing site for beU delivery — food, grocery, parcel, and pharmacy delivery in Addis Ababa — built as a fast static site and structured as the foundation for a future dynamic ordering platform.',
+        'The live public marketing site for beU delivery — food, grocery, courier, and pharmacy delivery in Addis Ababa — built as a fast static site.',
       challenge:
         'The company needed a fast, SEO/AEO-ready public site that could run on ordinary shared hosting with no Node runtime, plus working Partner and Contact forms without standing up a backend.',
       solution:
-        'I built a statically-exported Next.js site in an npm-workspaces monorepo (a shared TypeScript domain-types package, a reserved slot for a future ordering API), with schema.org structured data, sitemap/robots, and Open Graph metadata for SEO, plus an asset-optimization script for images. Forms deliver by email and by a lightweight PHP-to-Telegram forwarder, split into a sender file and a secrets file so the host’s malware scanner doesn’t flag the token.',
+        'I built a statically-exported Next.js site in an npm-workspaces monorepo (with a shared TypeScript types package), with schema.org structured data, sitemap/robots, and Open Graph metadata for SEO, plus an asset-optimization script for images. Partner and Contact forms deliver straight to the team without a separate backend.',
       impact: [
         'Gave the company a fast, cheaply-hosted public presence with no server to maintain.',
         'SEO/structured-data setup makes the site directly readable by search engines and AI crawlers.',
-        'Laid the groundwork (shared types, reserved API app) for a future dynamic ordering backend.',
+        'Organized as a monorepo so the site can grow with the product.',
       ],
       images: [beuWebsiteReal],
     },

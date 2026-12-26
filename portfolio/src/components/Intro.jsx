@@ -24,17 +24,24 @@ const Intro = () => {
         />
         <div>
           <h1>Muse Teshome Dejene</h1>
-          <p className="role">Product Manager · Software Engineer · Data Analyst</p>
+          <p className="role">Product Manager</p>
+          <p className="role-sub">who can also build the system and analyse the data</p>
         </div>
       </div>
-      <p className="meta">Addis Ababa, Ethiopia · Open to remote roles</p>
+      <p className="meta">Addis Ababa, Ethiopia</p>
       <p className="bio">
-        I work across the whole stack of a tech product — leading roadmaps
-        and cross-functional teams as a Product Manager, building the
-        websites and systems that ship as a Software Engineer, and turning
-        raw data into decisions as a Data Analyst. Wherever the problem
-        lives — strategy, code, or data — I can own it end to end.
+        I manage a delivery platform with <strong>500,000+ app downloads</strong>,
+        leading launches, payment integrations with Ethiopia's largest providers,
+        and user research. I'm also a software engineer and data analyst, so I can
+        build any system the team needs and analyse the data that shows whether it
+        works. Wherever the problem lives (strategy, code or data), I can own it
+        end to end.
       </p>
+      <div className="hire">
+        <span className="hire-dot" aria-hidden="true"></span>
+        <span>Open to remote roles</span>
+        <a href="mailto:mosesteshomework@gmail.com" className="hire-link">Get in touch</a>
+      </div>
       <div className="social-row">
         <a href="https://www.linkedin.com/in/moses-teshome/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
           <i className="bi bi-linkedin"></i>
@@ -42,7 +49,7 @@ const Intro = () => {
         <a href="https://github.com/Mosesteshome" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
           <i className="bi bi-github"></i>
         </a>
-        <a href="mailto:mosesteshome@gmail.com" aria-label="Email">
+        <a href="mailto:mosesteshomework@gmail.com" aria-label="Email">
           <i className="bi bi-envelope"></i>
         </a>
       </div>

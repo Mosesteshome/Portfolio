@@ -37,7 +37,7 @@ const Contact = () => {
       <div className="section-heading">Contact</div>
       <div className="contact-list">
         <span><i className="bi bi-geo-alt"></i> Addis Ababa, Ethiopia</span>
-        <a href="mailto:mosesteshome@gmail.com"><i className="bi bi-envelope"></i> mosesteshome@gmail.com</a>
+        <a href="mailto:mosesteshomework@gmail.com"><i className="bi bi-envelope"></i> mosesteshomework@gmail.com</a>
         <a href="https://www.linkedin.com/in/moses-teshome/" target="_blank" rel="noopener noreferrer">
           <i className="bi bi-linkedin"></i> linkedin.com/in/moses-teshome
         </a>

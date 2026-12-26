@@ -1,6 +1,8 @@
 import React from 'react';
 
 const skillGroups = [
+  ['Product Management', 'Roadmaps, PRD/TRD, release planning, user research, test planning, payment and partner integrations'],
+  ['Design & Testing', 'Figma (design systems, app screens), Playwright test automation, go-live test packs'],
   ['SQL & Databases', 'MySQL, PostgreSQL — complex queries, optimization, ETL pipelines'],
   ['Data Visualization', 'Tableau (Certified), Power BI, Metabase, Streamlit'],
   ['Python & AI', 'Pandas, NumPy, Streamlit, Flask; Python code review for AI model training'],
@@ -15,19 +17,19 @@ const About = () => (
   <section id="about" className="block">
     <div className="section-heading">About</div>
     <p>
-      I take on whatever a tech product needs — managing the roadmap,
-      building the website or system, or doing the data analysis that
-      tells you whether it's working. At beU Delivery I built the
-      analytics foundation the company runs on — a Tableau dashboard
-      ecosystem and automated Python reporting pipelines used by dozens of
-      daily users — and was promoted into Product Management there as a
-      result. Outside of that I ship full-stack web and mobile products
-      solo, end to end: a nonprofit's website and companion app, a
-      point-of-sale-style system for a local business, internal dashboards
-      that replace paid software. I work fluently across SQL, Python,
-      Tableau, Power BI, Metabase, BigQuery, React, and Flutter — I'd
-      rather be the person who can pick up whichever piece is missing
-      than the person who only does one thing.
+      I'm a Product Manager at beU Delivery, a food, grocery and courier
+      delivery platform with 500,000+ app downloads. I joined as a data
+      analyst, built the analytics the company runs on, and was promoted to
+      lead product. Since then I've shipped a full rebuild of the customer app,
+      added a courier service, led payment integrations with Telebirr, CBE,
+      Chapa, ArifPay, StarPay and M-Pesa, and run research with drivers on the
+      ground.
+    </p>
+    <p>
+      My background is software engineering, so I can write a PRD, test a
+      release, design a screen in Figma or build an internal dashboard myself.
+      Outside work I build full-stack web and mobile products end to end,
+      including a nonprofit's website and companion app.
     </p>
     <div style={{ marginTop: 20 }}>
       {skillGroups.map(([cat, desc]) => (
