@@ -1,13 +1,8 @@
 import PortfolioDetails from './components/PortfolioDetails';
 import IndexPage from './components/IndexPage';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
-import { useEffect } from 'react';
 
 function App() {
-  useEffect(() => {
-    document.title = "Muse Teshome Dejene — Product Manager";
-  }, []);
-
   return (
     <Router basename="/Portfolio">
       <div className="App">

@@ -14,8 +14,8 @@ const Experience = () => (
         Lead product for a food, grocery and courier delivery platform with <strong>500,000+ app downloads</strong>, across the customer app, rider app, restaurant tools and admin platform. Delivered <strong>120+ features, releases and fixes in 7 months</strong>.
       </p>
       <ul>
-        <li>Shipped <strong>beU 3.0</strong>, a full rebuild of the customer app for iOS and Android, then <strong>beU 3.1</strong> with a new courier service.</li>
-        <li>Led payment integrations with Ethiopia's largest providers: <strong>Telebirr</strong> and <strong>CBE</strong> mini apps, Chapa, ArifPay, StarPay and M-Pesa.</li>
+        <li>Shipped <strong>beU 3.0</strong>, a full rebuild of the customer app for iOS and Android, and built <strong>beU 3.1</strong>, which adds a courier service (release pending).</li>
+        <li>Led payment integrations with Ethiopia's largest providers: the <strong>Telebirr mini app</strong> (launched), Chapa, ArifPay, StarPay and M-Pesa.</li>
         <li>Ran a <strong>platform-wide driver survey</strong> and field interviews to understand riders' day-to-day reality, shaping the rider app redesign.</li>
         <li>Owned release quality with a <strong>6,700+ check go-live test pack</strong>, mobile test cases and Playwright automation.</li>
         <li>Built the in-house <strong>operations dashboard</strong> covering 8 departments and finance, replacing paid BI licences.</li>

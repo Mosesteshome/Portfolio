@@ -7,6 +7,7 @@
   --text-muted: #52525b;
   --text-faint: #94949c;
   --accent: #4f46e5;
+  --on-accent: #ffffff;
   --accent-soft: #eef2ff;
   --tag-bg: #f4f4f6;
   --tag-border: #e6e6e9;
@@ -27,6 +28,7 @@
   --text-muted: #a3a3ad;
   --text-faint: #6b6b74;
   --accent: #818cf8;
+  --on-accent: #0b0b14;
   --accent-soft: #1e1b4b;
   --tag-bg: #1c1c21;
   --tag-border: #2a2a30;
@@ -277,7 +279,7 @@ h1, h2, h3, h4 {
 
 .intro .hire-link {
   font-weight: 600;
-  color: #fff;
+  color: var(--on-accent);
   background: var(--accent);
   border-radius: 999px;
   padding: 4px 12px;
@@ -479,7 +481,7 @@ h1, h2, h3, h4 {
 
 .project-filters button.active {
   background: var(--accent);
-  color: #ffffff;
+  color: var(--on-accent);
   border-color: var(--accent);
 }
 
@@ -644,7 +646,7 @@ form.contact-form {
 .contact-form button {
   align-self: flex-start;
   background: var(--accent);
-  color: #ffffff;
+  color: var(--on-accent);
   border: none;
   border-radius: 8px;
   padding: 11px 20px;
@@ -909,16 +911,25 @@ form.contact-form {
 
 @media (max-width: 480px) {
   .site-header {
-    width: 100%;
-    flex-wrap: wrap;
-    border-radius: 20px;
-    padding: 12px;
+    max-width: calc(100% - 16px);
+    flex-wrap: nowrap;
+    gap: 0;
+    padding: 5px;
+  }
+  .site-header .brand {
+    display: none;
   }
   .site-nav {
-    flex-wrap: wrap;
-    width: 100%;
-    justify-content: flex-start;
-    margin-top: 4px;
+    flex-wrap: nowrap;
+    gap: 0;
+  }
+  .site-nav a {
+    padding: 7px 9px;
+    white-space: nowrap;
+  }
+  .theme-toggle {
+    flex-shrink: 0;
+    margin-left: 2px;
   }
   .details-info-grid {
     grid-template-columns: 1fr;
@@ -929,5 +940,12 @@ form.contact-form {
   .intro-head .avatar {
     width: 52px;
     height: 52px;
+  }
+}
+
+@media (max-width: 350px) {
+  .site-nav a {
+    padding: 6px 6px;
+    font-size: 12px;
   }
 }

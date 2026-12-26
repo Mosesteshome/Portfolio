@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import profileImg from './assets/img/my-profile-img.jpg';
+import profileImg from './assets/img/my-profile-img.webp';
 
 const Intro = () => {
   const [lightbox, setLightbox] = useState(false);

@@ -1,19 +1,29 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import RHISN1 from './assets/img/portfolio/RHISNproject/1.png';
-import website from './assets/img/portfolio/website-portfolio.png';
+import RHISN1 from './assets/img/portfolio/RHISNproject/1.webp';
+import website from './assets/img/portfolio/website-portfolio.webp';
 import streamlitMockup from './assets/img/portfolio/Streamlit/streamlit-mockup.png';
 import flaskOverview from './assets/img/portfolio/beu-ops-dashboard/1-overview-trend.png';
-import beuWebsiteReal from './assets/img/portfolio/beu-website/beu-website-real.png';
-import restaurant1 from './assets/img/portfolio/tableau/restaurant/1-sales-pulse.png';
-import retail1 from './assets/img/portfolio/tableau/retail/1-sales-regional.png';
-import geo1 from './assets/img/portfolio/tableau/geography/1-regional-indicator-explorer.png';
-import sports1 from './assets/img/portfolio/tableau/sports/1-league-performance.png';
-import econ1 from './assets/img/portfolio/tableau/economic/1-economic-indicator-analysis.png';
-import yebenfund from './assets/img/portfolio/yebenfund.png';
+import beuWebsiteReal from './assets/img/portfolio/beu-website/beu-website-real.webp';
+import restaurant1 from './assets/img/portfolio/tableau/restaurant/1-sales-pulse.webp';
+import retail1 from './assets/img/portfolio/tableau/retail/1-sales-regional.webp';
+import geo1 from './assets/img/portfolio/tableau/geography/1-regional-indicator-explorer.webp';
+import sports1 from './assets/img/portfolio/tableau/sports/1-league-performance.webp';
+import econ1 from './assets/img/portfolio/tableau/economic/1-economic-indicator-analysis.webp';
+import yebenfund from './assets/img/portfolio/yebenfund.webp';
 import gametracker1 from './assets/img/portfolio/game-tracker/1.png';
+import beuRelaunch from './assets/img/portfolio/beu-app-relaunch/timeline.webp';
 
 const projects = [
+  {
+    id: 15,
+    title: 'beU 3.0 — Customer App Relaunch',
+    cat: 'Product Management · Mobile App',
+    desc: 'Led a full rebuild of the customer app for a 500,000+ download delivery platform, from wireframes to a staged iOS and Android release in about five months.',
+    filter: 'product',
+    img: beuRelaunch,
+    alt: 'Product timeline of the beU 3.0 customer app relaunch led by Muse Teshome',
+  },
   {
     id: 1,
     title: 'Workforce Readiness Dashboard',
@@ -144,6 +154,7 @@ const projects = [
 
 const filters = [
   { key: 'all', label: 'All' },
+  { key: 'product', label: 'Product' },
   { key: 'dashboard', label: 'Dashboard' },
   { key: 'website', label: 'Website' },
   { key: 'python', label: 'Python' },

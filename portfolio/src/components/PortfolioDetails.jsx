@@ -2,39 +2,62 @@ import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import '../styles/theme.css';
 import Nav from './Nav';
-import RHISN1 from './assets/img/portfolio/RHISNproject/1.png';
-import RHISN2 from './assets/img/portfolio/RHISNproject/2.png';
-import RHISN3 from './assets/img/portfolio/RHISNproject/3.png';
-import RHISN4 from './assets/img/portfolio/RHISNproject/4.png';
-import RHISN5 from './assets/img/portfolio/RHISNproject/5.png';
-import website from './assets/img/portfolio/website-portfolio.png';
+import RHISN1 from './assets/img/portfolio/RHISNproject/1.webp';
+import RHISN2 from './assets/img/portfolio/RHISNproject/2.webp';
+import RHISN3 from './assets/img/portfolio/RHISNproject/3.webp';
+import RHISN4 from './assets/img/portfolio/RHISNproject/4.webp';
+import RHISN5 from './assets/img/portfolio/RHISNproject/5.webp';
+import website from './assets/img/portfolio/website-portfolio.webp';
 import streamlitMockup from './assets/img/portfolio/Streamlit/streamlit-mockup.png';
 import streamlitOverview from './assets/img/portfolio/Streamlit/streamlit-overview.png';
 import streamlitDetail from './assets/img/portfolio/Streamlit/streamlit-detail.png';
 import flaskOverview from './assets/img/portfolio/beu-ops-dashboard/1-overview-trend.png';
 import flaskDeptView from './assets/img/portfolio/beu-ops-dashboard/2-department-view.png';
-import beuWebsiteReal from './assets/img/portfolio/beu-website/beu-website-real.png';
-import restaurant1 from './assets/img/portfolio/tableau/restaurant/1-sales-pulse.png';
-import restaurant2 from './assets/img/portfolio/tableau/restaurant/2-menu-profitability.png';
-import restaurant3 from './assets/img/portfolio/tableau/restaurant/3-cost-structure.png';
-import retail1 from './assets/img/portfolio/tableau/retail/1-sales-regional.png';
-import retail2 from './assets/img/portfolio/tableau/retail/2-customer-segmentation.png';
-import retail3 from './assets/img/portfolio/tableau/retail/3-sales-forecast.png';
-import geo1 from './assets/img/portfolio/tableau/geography/1-regional-indicator-explorer.png';
-import geo2 from './assets/img/portfolio/tableau/geography/2-trend-comparison.png';
-import sports1 from './assets/img/portfolio/tableau/sports/1-league-performance.png';
-import sports2 from './assets/img/portfolio/tableau/sports/2-opponent-clustering.png';
-import sports3 from './assets/img/portfolio/tableau/sports/3-season-story.png';
-import econ1 from './assets/img/portfolio/tableau/economic/1-economic-indicator-analysis.png';
-import yebenfund from './assets/img/portfolio/yebenfund.png';
+import beuWebsiteReal from './assets/img/portfolio/beu-website/beu-website-real.webp';
+import restaurant1 from './assets/img/portfolio/tableau/restaurant/1-sales-pulse.webp';
+import restaurant2 from './assets/img/portfolio/tableau/restaurant/2-menu-profitability.webp';
+import restaurant3 from './assets/img/portfolio/tableau/restaurant/3-cost-structure.webp';
+import retail1 from './assets/img/portfolio/tableau/retail/1-sales-regional.webp';
+import retail2 from './assets/img/portfolio/tableau/retail/2-customer-segmentation.webp';
+import retail3 from './assets/img/portfolio/tableau/retail/3-sales-forecast.webp';
+import geo1 from './assets/img/portfolio/tableau/geography/1-regional-indicator-explorer.webp';
+import geo2 from './assets/img/portfolio/tableau/geography/2-trend-comparison.webp';
+import sports1 from './assets/img/portfolio/tableau/sports/1-league-performance.webp';
+import sports2 from './assets/img/portfolio/tableau/sports/2-opponent-clustering.webp';
+import sports3 from './assets/img/portfolio/tableau/sports/3-season-story.webp';
+import econ1 from './assets/img/portfolio/tableau/economic/1-economic-indicator-analysis.webp';
+import yebenfund from './assets/img/portfolio/yebenfund.webp';
 import gametracker1 from './assets/img/portfolio/game-tracker/1.png';
 import gametracker2 from './assets/img/portfolio/game-tracker/2.png';
-import gametracker3 from './assets/img/portfolio/game-tracker/3.png';
+import gametracker3 from './assets/img/portfolio/game-tracker/3.webp';
+import beuRelaunchTimeline from './assets/img/portfolio/beu-app-relaunch/timeline.webp';
 
 function PortfolioDetails() {
   const { id } = useParams();
 
   const projectDetails = {
+    15: {
+      title: 'beU 3.0 — Customer App Relaunch',
+      category: 'Product Management · Mobile App',
+      role: 'Product Manager — beU Delivery',
+      timeframe: 'Jun – Dec 2026',
+      tools: ['PRD & TRD', 'Wireframes & UI review', 'Alpha & beta testing', 'Staged store rollout', 'Monthly plans & weekly updates'],
+      overview:
+        'A full rebuild of the customer app for a food, grocery and courier delivery platform with 500,000+ app downloads. I took it from wireframes to a staged App Store and Google Play release in about five months, then led beU 3.1, which adds a courier service on the new backend (release pending).',
+      challenge:
+        'The customer app is where every order starts, so rebuilding it meant replacing every flow customers rely on, from sign-in to live order tracking, on both iOS and Android, without disrupting daily orders. It also had to move forward alongside payment integrations, operations requests and fixes planned in the same months.',
+      solution:
+        'I ran the relaunch as monthly plans with weekly status updates. June went to wireframes for every screen, a UI review, and the PRD and TRD. The build then came in stages: authentication first; home, discovery, search and restaurant pages in July; item detail, cart, checkout and live order tracking in August. In September we ran alpha tests of the major features, added favorites and food-type filters, and put a beta out on iOS and Android. After the beta feedback was fixed, the app went through store review and launched in October with a staged rollout, followed by notifications and deep linking. I then took beU 3.1, which adds a courier service on the new backend, through a full test round and fixes ahead of its release.',
+      impact: [
+        'Took a full app rebuild from wireframes to a staged store release in about five months (June to October 2026).',
+        'Launched on iOS and Android with every core flow rebuilt: sign-in, discovery, search, restaurant pages, cart, checkout and live order tracking.',
+        'Alpha and beta rounds caught issues before launch, and the staged rollout let the new app reach users gradually instead of all at once.',
+        'Set up the next release, beU 3.1, which adds a courier service on the new backend and has completed testing (release pending).',
+      ],
+      images: [beuRelaunchTimeline],
+      imagesNote: 'Timeline drawn from my monthly product plans. App screens and company data are not shown.',
+      solutionHeading: 'What I Did',
+    },
     1: {
       title: 'Workforce Readiness Survey Dashboard',
       category: 'Power BI · M&E Analytics',
@@ -306,6 +329,15 @@ function PortfolioDetails() {
   };
 
   const project = projectDetails[id];
+  const pageTitle = project ? project.title : null;
+
+  useEffect(() => {
+    if (!pageTitle) return undefined;
+    document.title = `${pageTitle} — Muse Teshome`;
+    return () => {
+      document.title = 'Muse Teshome Dejene — Product Manager';
+    };
+  }, [pageTitle]);
   const [lightboxIndex, setLightboxIndex] = useState(null);
   const imageCount = project ? project.images.length : 0;
 
@@ -418,7 +450,7 @@ function PortfolioDetails() {
               )}
               {project.solution && (
                 <>
-                  <h4>What I Built</h4>
+                  <h4>{project.solutionHeading || 'What I Built'}</h4>
                   <p>{project.solution}</p>
                 </>
               )}

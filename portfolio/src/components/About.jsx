@@ -21,8 +21,8 @@ const About = () => (
       delivery platform with 500,000+ app downloads. I joined as a data
       analyst, built the analytics the company runs on, and was promoted to
       lead product. Since then I've shipped a full rebuild of the customer app,
-      added a courier service, led payment integrations with Telebirr, CBE,
-      Chapa, ArifPay, StarPay and M-Pesa, and run research with drivers on the
+      built a new courier service (release pending), led payment integrations
+      with Telebirr, Chapa, ArifPay, StarPay and M-Pesa, and run research with drivers on the
       ground.
     </p>
     <p>
