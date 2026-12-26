@@ -1,8 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://mosesteshome.github.io/Portfolio/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://mosesteshome.github.io/Portfolio/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://mosesteshome.github.io/Portfolio/portfolio-details/15/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mosesteshome.github.io/Portfolio/portfolio-details/1/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mosesteshome.github.io/Portfolio/portfolio-details/2/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mosesteshome.github.io/Portfolio/portfolio-details/6/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mosesteshome.github.io/Portfolio/portfolio-details/7/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mosesteshome.github.io/Portfolio/portfolio-details/8/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mosesteshome.github.io/Portfolio/portfolio-details/9/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mosesteshome.github.io/Portfolio/portfolio-details/10/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mosesteshome.github.io/Portfolio/portfolio-details/11/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mosesteshome.github.io/Portfolio/portfolio-details/12/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mosesteshome.github.io/Portfolio/portfolio-details/13/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mosesteshome.github.io/Portfolio/portfolio-details/14/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mosesteshome.github.io/Portfolio/portfolio-details/3/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mosesteshome.github.io/Portfolio/portfolio-details/4/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mosesteshome.github.io/Portfolio/portfolio-details/5/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
